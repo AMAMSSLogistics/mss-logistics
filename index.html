@@ -182,6 +182,26 @@ button.ob-i:hover{background:var(--pl)} .ob-i.on{border:2px solid var(--p);backg
 .fsgrp{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;gap:8px;align-items:flex-end}
 .fsb{display:inline-flex;align-items:center;gap:8px;background:rgba(52,18,79,.5);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:9px 15px;font-size:14px;font-weight:600;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:.85;transform-origin:100% 100%;transition:background .18s,transform .18s,opacity .18s,box-shadow .18s}
 .fsb:hover{background:rgba(36,12,60,.95);transform:scale(1.1);opacity:1;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+/* document manager + consent */
+.mgbody{flex:1;display:flex;gap:14px;padding:14px;min-height:0}
+.mgl{width:430px;flex:none;overflow-y:auto;scrollbar-width:thin}
+.mgr{flex:1;min-width:0;overflow-y:auto;scrollbar-width:thin}
+.mgh{display:flex;align-items:center;font-weight:800;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--pd);margin:14px 2px 8px}
+.mgh small,.cchd small{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mut);margin-left:8px}
+.cchd{font-weight:800;color:var(--pd);font-size:14px;margin:18px 0 8px}
+.mgrow{cursor:pointer} .mgrow:hover{background:var(--pl)} .mgrow.sel{border:2px solid var(--p);background:var(--pl)}
+.wdot{width:9px;height:9px;border-radius:50%;background:#e0a100;flex:none}
+.mgcard{background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 2px #2b134422,0 0 0 1px var(--line)}
+.mgcard h4{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--pd)}
+.mgt{font-size:22px;font-weight:800;color:var(--pd)} .mgs{color:var(--mut);margin-top:2px}
+.kv{display:grid;grid-template-columns:170px 1fr;gap:6px 12px;font-size:14px;margin:12px 0}.kv b{color:var(--mut);font-weight:600}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:4px 0}
+.ck i{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.06em;min-width:54px;padding-top:2px}
+.ck.ok i{color:var(--ok)} .ck.warn i{color:#9a6700}
+.meter{height:10px;background:var(--pl);border-radius:6px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--p)}.meter.hi i{background:var(--bad)}
+.mdoc{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;font-size:14px}
+.mdoc .l{flex:1} .mdoc small{color:var(--mut)}
+textarea.ta{width:100%;min-height:200px;padding:9px;border:1px solid var(--pm);border-radius:9px;font:inherit}
 </style></head><body>
 <div id="app"><div class="loading">Loading…</div></div><div id="toast"></div>
 <script type="module">
@@ -258,9 +278,9 @@ function showLogin(err){
 async function doSignOut(){try{await signOut(auth);}catch(e){}location.hash='';location.reload();}
 function showChooser(){
  $('#app').innerHTML=`<div class="landwrap"><div class="land"><div class="mark">AMA-MSS</div><h1>Logistics</h1><p>Signed in as ${esc(me.email)}</p>
-  <button class="btn" id="g1">Logistics control screen</button><button class="btn ghost" id="g2">Public display screen</button>
+  <button class="btn" id="g1">Logistics control screen</button><button class="btn ghost" id="g4">Document manager</button><button class="btn ghost" id="g2">Public display screen</button>
   <button class="linkbtn" id="g3">Sign out</button></div>${CREDIT}</div>`;
- $('#g1').onclick=()=>go('logistics');$('#g2').onclick=()=>go('public');$('#g3').onclick=doSignOut;
+ $('#g1').onclick=()=>go('logistics');$('#g2').onclick=()=>go('public');$('#g4').onclick=()=>go('manager');$('#g3').onclick=doSignOut;
 }
 function showDenied(msg){
  $('#app').innerHTML=`<div class="landwrap"><div class="land"><div class="mark">AMA-MSS</div><h1>Access needed</h1><p>${esc(msg)}</p><button class="btn" id="g3">Sign out</button></div>${CREDIT}</div>`;
@@ -282,7 +302,7 @@ function start(){
  if(me.role==='display')mode='public';
  else if(me.role==='logistics'){
   const h=location.hash.replace('#','');
-  if(h==='public'||h==='logistics')mode=h;else{started=false;showChooser();started=true;return;}
+  if(h==='public'||h==='logistics'||h==='manager')mode=h;else{started=false;showChooser();started=true;return;}
  }else{showDenied('This account has no valid role.');return;}
  syncClock();setInterval(syncClock,300000);
  $('#app').innerHTML='<div class="loading">Connecting…</div>';
@@ -322,7 +342,7 @@ const M={
  para:{name:'Consider by Paragraph',rank:8,thr:'Majority',desc:'Debate and vote on the item one resolved clause at a time, then vote on the whole.',yes:'Each clause is considered in turn, then the whole item returns for a final vote.',no:'The item is considered as a whole.',ph:'optional note'},
  other:{name:'Other Motion',rank:8,thr:'Majority',desc:'',yes:'',no:'',ph:'optional note'}
 };
-const INC=['reconsider','suspend','para','other'];
+const INC=['reconsider','suspend','para','other','limit'];
 function mo(e){
  const b=M[e.type];
  if(e.type==='other')return Object.assign({},b,{name:e.name||b.name,thr:e.thr||b.thr,desc:e.desc||'',yes:e.yes||'',no:e.no||''});
@@ -396,7 +416,7 @@ function emptyState(){
 }
 function ensureCurrent(){
  if(!curRes()&&L.resolutions.length){
-  const r=L.resolutions[0],p=startProg(r);
+  const r=L.resolutions.find(x=>!x.consent);if(!r)return;const p=startProg(r);
   S.resId=r.id;S.stack=p.stack;S.docId=p.docId;S.status=p.status||'';S.voting=false;S.scroll=0;
  }
 }
@@ -423,7 +443,7 @@ function accept(html,m){
  if(m==='second')second();else if(m==='first'){first();cl('.hl',e=>rm(e,'hl'));}else{second();first();cl('.red',e=>rm(e,'red'));}
  tidy(box);
  box.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim();
-  if(!t||/^(resolution|report)\s+[\w.-]+\s+be\s+/i.test(t)||/^(motion tracker|aye\b|nay\b)/i.test(t))p.remove();});
+  if(!t||/^(resolution|report)\s+[\w.-]+\s+be\s+/i.test(t)||/^(motion tracker|aye\b|nay\b)/i.test(t)||/^recommendations?:?$/i.test(t))p.remove();});
  return box.innerHTML;
 }
 function reject(html,m){
@@ -486,7 +506,7 @@ function put(key,data,json){
  setDoc(doc(db,'meeting',key),data).catch(e=>{delete sent[key];console.error(e);toast('Could not save to the cloud: '+(e.code||e.message));});
 }
 function syncOut(){
- if(mode!=='logistics'||!fbReady||!S)return;
+ if(mode==='public'||!fbReady||!S)return;
  const at=Date.now();
  const sj=JSON.stringify(S);
  if(sent.state!==sj)put('state',{json:sj,by:'Logistics',at:at},sj);
@@ -950,7 +970,7 @@ function modal(title,body,btns,opts){
 function sec(id,title,body){return `<div class="sec${UI.col[id]?' col':''}" id="sec-${id}"><h3 data-collapse="${id}">${title}</h3><div class="bd">${body}</div></div>`;}
 function buildApp(){
  built=true;
- if(mode==='public')buildPublic();else buildLogistics();
+ if(mode==='public')buildPublic();else if(mode==='manager')buildManager();else buildLogistics();
  setInterval(tick,200);
  window.addEventListener('resize',()=>{
   [pubStage,prevStage,mst].forEach(s=>{if(s){const c=$('.s-card',s);if(c)c._fit=null;}});
@@ -1152,19 +1172,19 @@ function logTitle(id){const r=L.resolutions.find(x=>x.id===id);return r?[resName
 const H={
  order(){
   let reorder=false;
-  const bg=modal('Order of Business','<div id="obTop"></div><div id="obList"></div>',
+  const bg=modal('Order of Business','<div id="obTop"></div><div id="obList"></div><div id="obCons"></div>',
    [{text:'Reset meeting…',cls:'ghost',fn:()=>{setTimeout(H.reset,0);}},{text:'+ Add item',cls:'ghost',fn:()=>{setTimeout(H.newItem,0);}},{text:'Close',cls:'ghost'}],{wide:true,noFocus:true});
   const draw=()=>{
    $('#obTop',bg).innerHTML=reorder
     ?'<div class="obbar"><span>Drag the handle on each item to move it, then save.</span><span><button class="btn ghost sm" data-ob="cancel">Cancel</button><button class="btn ok sm" data-ob="save">Save order</button></span></div>'
     :'<div class="obbar"><span>Click an item to make it the active item of business.</span><button class="btn ghost sm" data-ob="start">Change Order of Business</button></div>';
-   $('#obList',bg).innerHTML=L.resolutions.length?L.resolutions.map(r=>{
+   $('#obList',bg).innerHTML=agendaList().length?agendaList().map(r=>{
     const st=statusOf(r),kind=r.kind==='report'?'Report':'Resolution';
     const inner=`<span class="ob-n">${esc(r.id)}</span><span class="ob-t"><b>${kind}</b> \u2013 ${esc(r.title)}</span>${st?`<span class="tag">${esc(st)}</span>`:''}`;
     return reorder
      ?`<div class="ob-row" data-id="${esc(r.id)}"><div class="ob-i ro"><span class="ob-grip" title="Drag to reorder">${ic('grip')}</span>${inner}</div></div>`
      :`<div class="ob-row"><button class="ob-i${r.id===S.resId?' on':''}" data-res="${esc(r.id)}">${inner}</button></div>`;
-   }).join(''):'<div class="hint">No items yet.</div>';
+   }).join(''):'<div class="hint">No items yet.</div>';drawCons(bg,reorder);
   };
   draw();
   bg.addEventListener('click',e=>{
@@ -1174,12 +1194,12 @@ const H={
     else if(o.dataset.ob==='cancel'){reorder=false;draw();}
     else if(o.dataset.ob==='save'){
      const ids=[...$('#obList',bg).children].map(r=>r.dataset.id);
-     act(()=>{L.resolutions=ids.map(id=>L.resolutions.find(r=>r.id===id)).filter(Boolean);});
+     act(()=>{const ag=ids.map(id=>L.resolutions.find(r=>r.id===id)).filter(Boolean);L.resolutions=ag.concat(L.resolutions.filter(r=>r.consent));});
      reorder=false;draw();toast('Order of business updated.');
     }
     return;
    }
-   const b=e.target.closest('[data-res]');if(b)confirmSwitch(b.dataset.res,bg);
+   const x=e.target.closest('[data-ex]');if(x){extractItem(x.dataset.ex,()=>draw());return;}    const b=e.target.closest('[data-res]');if(b)confirmSwitch(b.dataset.res,bg);
   });
   bg.addEventListener('pointerdown',e=>{
    const grip=e.target.closest('.ob-grip');if(!grip)return;
@@ -1303,10 +1323,196 @@ const H={
  openPublic(){window.open(location.href.split('#')[0].split('?')[0]+'#public','mss_public','width=1280,height=720');}
 };
 
+/* ---------- consent calendar + document manager ---------- */
+let mgSel=null;
+const agendaList=()=>L.resolutions.filter(r=>!r.consent);
+const hasProgress=r=>!!(r.working||r.final||S.log.some(l=>l.id===r.id)||(r.id===S.resId?S.status:(r.prog&&r.prog.status)));
+function moveToAgenda(r){
+ r.consent=false;
+ L.resolutions=L.resolutions.filter(x=>x!==r);
+ let i=L.resolutions.length;while(i>0&&L.resolutions[i-1].consent)i--;
+ L.resolutions.splice(i,0,r);
+}
+function drawCons(bg,reorder){
+ const el=$('#obCons',bg);if(!el)return;
+ const c=L.resolutions.filter(r=>r.consent);
+ el.innerHTML=c.length?'<div class="cchd">Consent Calendar<small>Not debated unless extracted</small></div>'+c.map(r=>
+  `<div class="ob-row"><div class="ob-i ro"><span class="ob-n">${esc(r.id)}</span><span class="ob-t"><b>${r.kind==='report'?'Report':'Resolution'}</b> \u2013 ${esc(r.title)}</span><span class="tag">${esc(RECS[r.rec]||'')}</span>${reorder?'':`<button class="btn ghost sm" data-ex="${esc(r.id)}">Extract</button>`}</div></div>`).join(''):'';
+}
+function extractItem(id,done){
+ const r=L.resolutions.find(x=>x.id===id);if(!r)return;
+ modal('Extract from Consent Calendar',`<p class="mq">Move <b>${esc(resName(r))}</b> to the Order of Business?</p><div class="mi">It is added at the end of the order of business. Use Change Order of Business to move it.</div>`,
+  [{text:'Cancel',cls:'ghost'},{text:'Extract',fn:()=>{act(()=>{moveToAgenda(r);});if(done)done();}}]);
+}
+/* manager helpers */
+function mact(fn){fn();ensureCurrent();queueOut(250);renderAll();}
+const mgCur=()=>L.resolutions.find(r=>r.id===mgSel);
+const recOpts=sel=>Object.keys(RECS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${RECS[k]}</option>`).join('');
+function reinitItem(r){
+ delete r.prog;
+ if(r.id===S.resId){const p=startProg(r);S.stack=p.stack;S.docId=p.docId;S.status='';S.voting=false;S.scroll=0;}
+}
+function renumber(r,nid){
+ const old=r.id;r.id=nid;
+ if(S.resId===old)S.resId=nid;
+ S.stack.forEach(m=>{if(m.target===old)m.target=nid;});
+ L.resolutions.forEach(x=>{if(x.prog)x.prog.stack.forEach(m=>{if(m.target===old)m.target=nid;});});
+ S.log.forEach(l=>{if(l.id===old)l.id=nid;});
+ delete sent[enc(old)];
+ deleteDoc(doc(db,'meeting',enc(old))).catch(e=>toast('Could not remove the old record: '+(e.code||e.message)));
+}
+function checks(r){
+ const has=t=>r.docs.some(d=>d.type===t),o=[];
+ const need=(ok,a,b)=>o.push({ok:ok,msg:ok?a:b});
+ if(!r.docs.length)o.push({ok:false,msg:'No documents yet.'});
+ need(has('orig'),'Original Language is uploaded.','Original Language is missing. The FINAL document is built from it.');
+ if(r.rec==='amended')need(has('refcom'),'RefCom document is uploaded.','RefCom document is missing. The opening motion (Amend) needs it.');
+ if(r.rec==='lieu')need(has('refcom')||has('sub'),'Substitute text is uploaded.','Substitute text is missing. Upload it as "RefCom recommendation".');
+ return o;
+}
+function parseList(t){
+ const out=[],seen=new Set();
+ t.split(/\r?\n/).forEach(line=>{
+  const m=line.trim().match(/^(?:(resolution|report)\s+)?([\w.\-]+?)\s*[-\u2013\u2014:.)]\s+(.+)$/i);
+  if(!m||seen.has(m[2]))return;
+  seen.add(m[2]);out.push({id:m[2],kind:/^report$/i.test(m[1]||'')?'report':'resolution',title:m[3].trim()});
+ });
+ return out;
+}
+function mgItemForm(r){
+ const nw=!r,x=r||{kind:'resolution',id:'',title:'',rec:'adopt'},pr=!nw&&hasProgress(r),live=!nw&&r.id===S.resId;
+ modal(nw?'Add item':'Edit item',
+  `<label>Type</label><select id="fKind"><option value="resolution"${x.kind==='resolution'?' selected':''}>Resolution</option><option value="report"${x.kind==='report'?' selected':''}>Report</option></select>
+  <label>Number</label><input type="text" id="fNum" value="${esc(x.id)}"${pr?' disabled':''}>
+  <label>Title</label><input type="text" id="fTitle" value="${esc(x.title)}">
+  <label>RefCom recommendation</label><select id="fRec"${pr?' disabled':''}>${recOpts(x.rec)}</select>
+  ${nw?'<label>Add to</label><select id="fSec"><option value="a">Order of Business</option><option value="c">Consent Calendar</option></select>':''}
+  ${pr?'<div class="mi">This item has votes or a status, so its number and recommendation are locked.</div>':''}
+  ${live?'<div class="mi">This is the active item on the public screen. Changes show there immediately.</div>':''}`,
+  [{text:'Cancel',cls:'ghost'},{text:nw?'Add item':'Save',fn:bg=>{
+   const id=pr?r.id:$('#fNum',bg).value.trim(),title=$('#fTitle',bg).value.trim()||'(untitled)',kind=$('#fKind',bg).value,rec=pr?r.rec:$('#fRec',bg).value;
+   if(!id){toast('Enter a number.');return false;}
+   if(L.resolutions.some(y=>y.id===id&&y!==r)){toast('That number is already used.');return false;}
+   mgSel=id;
+   if(nw){
+    const cons=$('#fSec',bg).value==='c',n={id:id,kind:kind,title:title,rec:rec,docs:[],consent:cons};
+    mact(()=>{L.resolutions.push(n);if(!cons)moveToAgenda(n);});
+   }else mact(()=>{if(r.id!==id)renumber(r,id);r.kind=kind;r.title=title;if(r.rec!==rec){r.rec=rec;reinitItem(r);}});
+  }}]);
+}
+function mgPaste(){
+ const bg=modal('Paste a list of items',`<label>One item per line, like: 211 - Expanding Recognition of Indigenous Americans. Start a line with "Report" for reports.</label>
+  <textarea class="ta" id="pList"></textarea>
+  <label>RefCom recommendation for all (change individually afterward)</label><select id="pRec">${recOpts('adopt')}</select>
+  <label>Add to</label><select id="pSec"><option value="a">Order of Business</option><option value="c">Consent Calendar</option></select>`,
+  [{text:'Cancel',cls:'ghost'},{text:'Add items',fn:bg=>{
+   const rows=parseList($('#pList',bg).value),rec=$('#pRec',bg).value,cons=$('#pSec',bg).value==='c';
+   const fresh=rows.filter(x=>!L.resolutions.some(y=>y.id===x.id));
+   if(!fresh.length){toast(rows.length?'Those numbers already exist.':'No items found. Use lines like: 211 - Title');return false;}
+   mgSel=fresh[0].id;
+   mact(()=>{fresh.forEach(x=>{const n={id:x.id,kind:x.kind,title:x.title,rec:rec,docs:[],consent:cons};L.resolutions.push(n);if(!cons)moveToAgenda(n);});});
+   toast('Added '+fresh.length+' item(s)'+(fresh.length<rows.length?'; '+(rows.length-fresh.length)+' skipped (number already used).':'.'));
+  }}]);
+ $('#pList',bg).focus();
+}
+function mgMove(r){
+ if(!r)return;
+ if(r.consent){mact(()=>{moveToAgenda(r);});return;}
+ if(hasProgress(r)){toast('This item already has votes or a status, so it cannot move to the Consent Calendar.');return;}
+ mact(()=>{
+  if(S.resId===r.id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
+  r.consent=true;delete r.prog;
+  L.resolutions=L.resolutions.filter(x=>x!==r);L.resolutions.push(r);
+ });
+}
+function mgDelete(r){
+ if(!r)return;
+ const pr=hasProgress(r),live=r.id===S.resId;
+ modal('Delete item',`<p class="mq">Delete <b>${esc(resName(r))}</b> and its ${r.docs.length} document(s)?</p>
+  <div class="mi">This cannot be undone and affects every laptop.${pr?' <b>It has recorded votes or a status, which are deleted too.</b>':''}${live?' It is currently the active item on the public screen.':''}</div>`,
+  [{text:'Cancel',cls:'ghost'},{text:'Delete item',cls:'bad',fn:()=>{
+   const id=r.id;mgSel=null;
+   mact(()=>{
+    S.stack=S.stack.filter(m=>m.target!==id);
+    L.resolutions.forEach(x=>{if(x.prog)x.prog.stack=x.prog.stack.filter(m=>m.target!==id);});
+    L.resolutions=L.resolutions.filter(x=>x!==r);
+    S.log=S.log.filter(l=>l.id!==id);
+    if(S.resId===id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
+    delete sent[enc(id)];
+    deleteDoc(doc(db,'meeting',enc(id))).catch(e=>toast('Delete failed: '+(e.code||e.message)));
+   });
+  }}]);
+}
+function mgReorder(){
+ const ids=[...$('#mgAgenda').children,...$('#mgCons').children].map(x=>x.dataset.id);
+ const m=new Map(L.resolutions.map(r=>[r.id,r])),nl=ids.map(id=>m.get(id)).filter(Boolean);
+ if(nl.length!==L.resolutions.length||nl.every((r,i)=>r===L.resolutions[i]))return;
+ mact(()=>{L.resolutions=nl;});
+}
+function mgClick(e){
+ const b=e.target.closest('[data-m]');
+ if(b){
+  const a=b.dataset.m;
+  if(a==='menu'){location.hash='';location.reload();}
+  else if(a==='signout')doSignOut();
+  else if(a==='add')mgItemForm(null);
+  else if(a==='paste')mgPaste();
+  else if(a==='edit')mgItemForm(mgCur());
+  else if(a==='move')mgMove(mgCur());
+  else if(a==='del')mgDelete(mgCur());
+  return;
+ }
+ const s=e.target.closest('[data-sel]');if(s){mgSel=s.dataset.sel;renderMgr();}
+}
+function mgDown(e){
+ const grip=e.target.closest('.ob-grip'),side=$('#mgl');
+ if(!grip||!side||!side.contains(grip))return;
+ const row=grip.closest('.ob-row'),list=row.parentNode;
+ e.preventDefault();row.classList.add('dragging');
+ const mv=ev=>{
+  let before=null;
+  for(const r of list.children){if(r===row)continue;const b=r.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){before=r;break;}}
+  if(before!==row.nextSibling)list.insertBefore(row,before);
+ };
+ const up=()=>{row.classList.remove('dragging');document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);mgReorder();};
+ document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+}
+function buildManager(){
+ document.body.style.background='';
+ $('#app').innerHTML=`<div class="lg"><header class="top"><div class="brand">AMA-MSS <b>Document Manager</b></div><div class="itemhd"></div><span class="chip" id="chip"></span>
+  <button class="tbtn" data-m="menu">${ic('list')}<span class="lb">Main menu</span></button>
+  <button class="tbtn" data-m="signout">${ic('out')}<span class="lb">Sign out</span></button></header>
+  <div class="mgbody"><div class="mgl" id="mgl"></div><div class="mgr" id="mgr"></div></div></div>`;
+ $('#app').addEventListener('click',mgClick);
+ $('#app').addEventListener('pointerdown',mgDown);
+}
+function renderMgr(){
+ const l=$('#mgl'),r=$('#mgr');if(!l||!r)return;
+ let cur=mgCur();
+ if(!cur){cur=L.resolutions.find(x=>!x.consent)||L.resolutions[0]||null;mgSel=cur?cur.id:null;}
+ const row=x=>`<div class="ob-row" data-id="${esc(x.id)}"><div class="ob-i mgrow${x.id===mgSel?' sel':''}" data-sel="${esc(x.id)}"><span class="ob-grip" title="Drag to reorder">${ic('grip')}</span><span class="ob-n">${esc(x.id)}</span><span class="ob-t"><b>${x.kind==='report'?'Report':'Resolution'}</b> \u2013 ${esc(x.title)}</span>${checks(x).some(c=>!c.ok)?'<span class="wdot" title="Something is missing"></span>':''}<span class="tag">${esc(RECS[x.rec]||'')}</span></div></div>`;
+ const ag=agendaList(),cs=L.resolutions.filter(x=>x.consent);
+ l.innerHTML=`<div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="paste">Paste a list</button></div>
+  <div class="mgh">Order of Business<small>${ag.length} item(s)</small></div><div id="mgAgenda">${ag.map(row).join('')}</div>${ag.length?'':'<div class="hint">No items yet.</div>'}
+  <div class="mgh">Consent Calendar<small>${cs.length} item(s)</small></div><div id="mgCons">${cs.map(row).join('')}</div>${cs.length?'':'<div class="hint">Nothing on the consent calendar.</div>'}`;
+ if(!cur){r.innerHTML='<div class="mgcard"><div class="mgt">No item selected</div><div class="mgs">Add an item or paste a list to begin.</div></div>';renderChip();return;}
+ const ck=checks(cur),pct=Math.min(100,Math.round(JSON.stringify(cur).length/9500));
+ const docs=orderedDocs(cur).map(d=>{
+  const w=d.html.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
+  return `<div class="mdoc"><span class="l">${esc(d.label)}</span><span class="tag">${TL[d.type]||''}</span><small>${w} words \u00b7 ${Math.max(1,Math.round(d.html.length/1024))} KB</small></div>`;
+ }).join('')||'<div class="hint" style="margin-top:0">No documents yet.</div>';
+ r.innerHTML=`<div class="mgcard"><div class="mgt">${esc(resName(cur))}</div><div class="mgs">${esc(cur.title)}</div>
+  <div class="kv"><b>RefCom recommendation</b><span>${esc(RECS[cur.rec]||cur.rec)}</span><b>Section</b><span>${cur.consent?'Consent Calendar':'Order of Business'}</span><b>Documents</b><span>${cur.docs.length}</span><b>Status</b><span>${esc(statusOf(cur)||'Not yet taken up')}</span></div>
+  <div class="row"><button class="btn ghost sm" data-m="edit">Edit details</button><button class="btn ghost sm" data-m="move">${cur.consent?'Move to Order of Business':'Move to Consent Calendar'}</button><button class="btn ghost sm" data-m="del" style="color:var(--bad)">Delete item</button></div></div>
+  <div class="mgcard"><h4>Checklist</h4>${ck.map(c=>`<div class="ck ${c.ok?'ok':'warn'}"><i>${c.ok?'OK':'NEEDED'}</i><span>${esc(c.msg)}</span></div>`).join('')}</div>
+  <div class="mgcard"><h4>Documents</h4>${docs}<div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
+ renderChip();
+}
+
 /* ---------- render ---------- */
 function renderAll(){
  if(!built||!S)return;
- const has=!!curRes();
+ if(mode==='manager'){renderMgr();return;}  const has=!!curRes();
  if(mode==='public'){
   const w=$('#wait');if(w)w.style.display=has?'none':'flex';
   if(has){updateStage(pubStage,false);positionFs();}
