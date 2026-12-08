@@ -536,6 +536,70 @@ table.xl{
   color:var(--bad);
   font-weight:700;
 }
+/* round 4 */
+.seg{display:flex;gap:8px}
+.seg .btn{flex:1;padding:10px 14px}
+.seg .btn.on{background:var(--p);color:#fff;border-color:var(--p)}
+.seg .btn.on:hover{background:var(--pd)}
+.top.mgp{position:relative}
+.mgtitle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:18px;font-weight:700;letter-spacing:.04em;pointer-events:none;white-space:nowrap}
+@media (max-width:900px){.mgtitle{display:none}}
+/* manager: left panel with fixed header */
+.mgbody{gap:0}
+.mgl{display:flex;flex-direction:column;overflow:hidden;flex:none}
+.mgfix{flex:none;padding:0 6px 8px 0}
+.mgscroll{flex:1;min-height:0;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#b9a6d3 transparent}
+.mgl .row{margin-top:8px}
+.mgl .ob-i,.gl .ob-i{padding:8px 12px;gap:10px}
+.mgl .ob-row,.gl .ob-row{margin-bottom:5px}
+.mgrow .ob-n{min-width:64px;width:64px;font-size:17px;flex:none}
+.mgl .ob-t,.gl .ob-t{font-size:13.5px;min-width:0}
+.gl:empty::before{content:"Drop items here";display:block;text-align:center;color:var(--mut);font-size:13px;padding:22px;border:2px dashed var(--pm);border-radius:10px}
+.ghead{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:0 13px 6px 47px}
+.ghead.nogrip{padding-left:13px}
+.ghead span{font-size:11.5px}
+.ghead .h-n{width:64px;min-width:64px;flex:none}
+.ghead .h-t{flex:1;min-width:0}
+.ghead .h-d{width:72px;flex:none;text-align:center;font-size:10px;letter-spacing:.03em}
+.ghead .h-r{width:118px;flex:none;text-align:center}
+.gcol .ghead{padding-right:30px}
+.mgfix .ghead{padding-right:27px}
+.mgl .mrc,.mgl .h-r{width:108px}
+.mgl .rtag{font-size:10.5px;padding:5px 8px}
+/* manager: toolbar */
+.mgf{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.mgf input[type=text]{width:280px;flex:none;height:40px;padding:0 12px;border:1px solid var(--pm);border-radius:9px;background:#fff}
+.mgfr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mgf .btn{height:40px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;white-space:nowrap}
+.mgf .btn svg{width:18px;height:18px}
+.mgf .btn.on{background:var(--p);color:#fff;border-color:var(--p)}
+.mgf .btn.on:hover{background:var(--pd)}
+/* manager: documents */
+.mdoc{flex-wrap:wrap}
+.mdoc .l{flex:1 1 200px}
+.mdoc .acts{display:flex;gap:6px;flex-wrap:wrap}
+.dview{border:1px solid var(--pm);border-radius:10px;padding:18px 22px;max-height:52vh;min-height:220px;overflow:auto;background:#fff;font-family:Arial,sans-serif;font-size:17px;line-height:1.45;color:#000;outline:none}
+.dview:focus{box-shadow:0 0 0 3px rgba(91,42,134,.25)}
+.dview p{margin:0 0 .7em}
+.dview .del{text-decoration:line-through}.dview .ins{text-decoration:underline}.dview .del.ins{text-decoration:line-through underline}
+.dview .hl{background:#ff0}.dview .red{color:#d00000}.dview .b{font-weight:bold}.dview .i{font-style:italic}
+.fbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.fbar .ib{border:1px solid var(--line)}
+.fbar input[type=text]{width:150px;height:36px;padding:0 10px;border:1px solid var(--pm);border-radius:9px}
+.modal.xwide{width:min(1060px,95vw)}
+.mgtl{margin-bottom:14px}.mgtl .btn{width:100%}
+.xl input[type=text]{width:100%;min-width:90px;height:32px;padding:0 8px;border:1px solid var(--pm);border-radius:6px;font-size:13px}
+/* live viewer: tighter title bar, tracker gap, smaller text */
+.s-head{height:84px;padding:0 40px;gap:26px}
+.s-num{font-size:32px;padding:6px 20px;border-radius:10px}
+.s-title{font-size:30px}
+.s-gap{height:18px}
+.s-doc{padding:22px 80px 40px;line-height:1.3}
+.s-doc p{margin:0 0 .6em 0}
+.s-doc::before{width:230px;height:76px}
+.s-timer{top:14px;font-size:48px;padding:0 22px;border-width:3px;border-radius:16px;min-width:176px}
+.fsgrp{opacity:0;pointer-events:none;transition:opacity .35s}
+.fsgrp.show{opacity:1;pointer-events:auto}
 </style></head><body>
 <div id="app"><div class="loading">Loading…</div></div><div id="toast"></div>
 <script type="module">
@@ -579,7 +643,7 @@ const IC={
  card:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/>',
  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/>',
  up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
- top:'<path d="M5 4h14M12 20V9M6 14l6-6 6 6"/>',home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ top:'<path d="M5 4h14M12 20V9M6 14l6-6 6 6"/>',home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',sort:'<path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
  grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.6"/>'
 };
 const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+IC[n]+'</svg>';
@@ -613,9 +677,9 @@ async function doSignOut(){try{await signOut(auth);}catch(e){}location.hash='';l
 function showChooser(){
  $('#app').innerHTML=`<div class="landwrap"><div class="land menu"><div class="mtitle">AMA-MSS Assembly</div><div class="msub">Signed in as ${esc(me.email)}</div>
   <div class="tiles">
-   <button class="tile" id="g1"><span class="ti">${ic('sliders')}</span><b>Control Panel</b><span class="td">Run the meeting: motions, votes, and the timer</span></button>
-   <button class="tile" id="g4"><span class="ti">${ic('doc')}</span><b>Document Manager</b><span class="td">Prepare items and documents ahead of time</span></button>
-   <button class="tile" id="g2"><span class="ti">${ic('screen')}</span><b>Live Viewer</b><span class="td">The public screen for the room</span></button>
+   <button class="tile" id="g1"><span class="ti">${ic('sliders')}</span><b>Control Panel</b></button>
+   <button class="tile" id="g4"><span class="ti">${ic('doc')}</span><b>Document Manager</b></button>
+   <button class="tile" id="g2"><span class="ti">${ic('screen')}</span><b>Live Viewer</b></button>
   </div>
   <button class="linkbtn" id="g3">Sign out</button>
   <div class="mcredit">Created by Andy Bell, MSS Speaker, 2025-2026</div></div></div>`;
@@ -788,7 +852,7 @@ function accept(html,m){
  if(m==='second')second();else if(m==='first'){first();cl('.hl',e=>rm(e,'hl'));}else{second();first();cl('.red',e=>rm(e,'red'));}
  tidy(box);
  box.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim();
-  if(!t||/^(resolution|report)\s+[\w.-]+\s+be\s+/i.test(t)||/^(motion tracker|aye\b|nay\b)/i.test(t)||/^recommendations?:?$/i.test(t))p.remove();});
+  if(!t||/^(resolution|report)\s+[\w.-]+\s+(not\s+)?be\s+/i.test(t)||/^(motion tracker|aye\b|nay\b)/i.test(t)||/^recommendations?:?$/i.test(t))p.remove();});
  return box.innerHTML;
 }
 function reject(html,m){
@@ -1016,7 +1080,7 @@ function commitEdit(){
  const de=$('.s-doc',prevStage),res=curRes(),dc=curDoc();if(!dc)return;
  const html=cleanup(de.innerHTML);if(html===dc.html)return;
  pushHist();
- if(!dc.edited&&dc.type!=='working'&&dc.type!=='final'){
+ if(S.track!==false&&!dc.edited&&dc.type!=='working'&&dc.type!=='final'){
   const trk=S.track!==false,sec=secondMode();
   const t=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   const copy=trk
@@ -1079,10 +1143,10 @@ function nodesInRange(root,r){
  while((t=tw.nextNode())){if(t.nodeValue.length&&nr.intersectsNode(t))nodes.push(t);}
  return nodes;
 }
-function applyFmt(cls){
+function applyFmt(cls,rootEl){
  const sel=getSelection();
  if(!sel.rangeCount||sel.isCollapsed){toast('Select some text in the preview first.');return;}
- const root=$('.s-doc',prevStage),r=sel.getRangeAt(0);
+ const root=rootEl||$('.s-doc',prevStage),r=sel.getRangeAt(0);
  if(!root.contains(r.commonAncestorContainer)){toast('Select text inside the preview.');return;}
  const nodes=nodesInRange(root,r);
  if(!nodes.length)return;
@@ -1240,8 +1304,8 @@ function autoFor(res){
  if(!mst){mst=makeStage();mst.style.left='-6000px';mst.style.visibility='hidden';mst.style.height='1080px';mst.style.pointerEvents='none';document.body.appendChild(mst);}
  mst.classList.toggle('full',!!S.full);mst.classList.toggle('nocard',!S.card);mst.classList.toggle('notimer',S.timerOn===false);
  $('.s-card',mst).style.height=((S.cardF||DEFH)*100)+'%';
- const de=$('.s-doc',mst),docs=baseDocs(res);let m=44;
- if(!docs.length)m=32;else docs.forEach(d=>{de.innerHTML=d.html;m=Math.min(m,fitText(de,44));});
+ const de=$('.s-doc',mst),docs=baseDocs(res);let m=38;
+ if(!docs.length)m=32;else docs.forEach(d=>{de.innerHTML=d.html;m=Math.min(m,fitText(de,38));});
  autoC={sig:sig,px:Math.max(26,m)};return autoC.px;
 }
 function updateStage(st,isPrev){
@@ -1282,6 +1346,12 @@ function buildPublic(){
  const g=document.createElement('div');g.className='fsgrp';
  g.innerHTML='<button class="fsb" id="so"><span>Sign out</span></button><button class="fsb" id="fs">'+ic('full')+'<span>Fullscreen</span></button>';
  a.appendChild(g);fsGrp=g;
+ let ft=0,over=false;
+ const showG=()=>{g.classList.add('show');clearTimeout(ft);if(!over)ft=setTimeout(()=>g.classList.remove('show'),2500);};
+ g.addEventListener('pointerenter',()=>{over=true;showG();});
+ g.addEventListener('pointerleave',()=>{over=false;showG();});
+ document.addEventListener('pointermove',showG);document.addEventListener('pointerdown',showG);
+ showG();
  $('#fs',g).onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
  $('#so',g).onclick=doSignOut;
  document.addEventListener('fullscreenchange',()=>{g.style.display=document.fullscreenElement?'none':'';});
@@ -1305,7 +1375,7 @@ function modal(title,body,btns,opts){
  const mf=$('.mf',bg);
  btns.forEach(b=>{const el=document.createElement('button');el.className='btn '+(b.cls||'');el.textContent=b.text;
   el.onclick=()=>{if(!b.fn||b.fn(bg)!==false)bg.remove();};mf.appendChild(el);});
- bg.addEventListener('mousedown',e=>{if(e.target===bg)bg.remove();});
+ if(!opts.sticky)bg.addEventListener('mousedown',e=>{if(e.target===bg)bg.remove();});
  document.body.appendChild(bg);
  const f=bg.querySelector('input,select');if(f&&!opts.noFocus)f.focus();
  return bg;
@@ -1334,8 +1404,6 @@ function buildLogistics(){
   <button class="tbtn" id="bUndo" data-act="undo" title="Undo">${ic('undo')}<span class="lb">Undo</span></button>
   <button class="tbtn" id="bRedo" data-act="redo" title="Redo">${ic('redo')}<span class="lb">Redo</span></button>
   <button class="tbtn" data-act="log" title="Meeting log">${ic('doc')}<span class="lb">Log</span></button>
-  <button class="tbtn pub" data-act="openPublic" title="Open public screen">${ic('screen')}<span class="lb2">Open public screen</span></button>
-  <button class="tbtn" data-act="menu" title="Main menu">${ic('home')}<span class="lb">Main menu</span></button>
   <button class="tbtn" data-act="menu" title="Main menu">${ic('home')}<span class="lb">Main menu</span></button>
   <button class="tbtn" data-act="signout" title="Sign out">${ic('out')}<span class="lb">Sign out</span></button></header>
  <div class="body"><aside class="side" id="side" style="width:${UI.sw||390}px">
@@ -1670,15 +1738,16 @@ const H={
  openPublic(){window.open(location.href.split('#')[0].split('?')[0]+'#public','mss_public','width=1280,height=720');}
 };
 /* ---------- consent calendar + document manager ---------- */
-let mgSel=null,mgNoClick=0;
+let mgSel=null,mgNoClick=0,mgUpTarget=null;
 const mgF={q:'',miss:false,sort:'numA'};
-const SORTS=[['numA','Number (low to high)'],['numD','Number (high to low)'],['rec','Recommendation (A to Z)'],['title','Title (A to Z)'],['inc','Incomplete first'],['ord','Official order of business']];
+const SORTS=[['numA','Number (low to high)'],['numD','Number (high to low)'],['rec','RefCom Recommendation'],['title','Title'],['inc','Incomplete first'],['ord','Official order of business']];
 const agendaList=()=>L.resolutions.filter(r=>!r.consent);
 const hasProgress=r=>!!(r.working||r.final||S.log.some(l=>l.id===r.id)||(r.id===S.resId?S.status:(r.prog&&r.prog.status)));
 const natCmp=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});
 const itemCmp=(a,b)=>a.kind!==b.kind?(a.kind==='report'?1:-1):natCmp(a.id,b.id);
 const recTag=k=>'<span class="rtag r-'+k+'">'+esc(RECS[k]||'')+'</span>';
 const isInc=r=>checks(r).some(c=>!c.ok)?1:0;
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function moveToAgenda(r){
  r.consent=false;
  L.resolutions=L.resolutions.filter(x=>x!==r);
@@ -1746,7 +1815,7 @@ H.removeDoc=function(id){
 function mact(fn){fn();ensureCurrent();queueOut(250);renderAll();}
 const mgCur=()=>L.resolutions.find(r=>r.id===mgSel);
 const recOpts=sel=>Object.keys(RECS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${RECS[k]}</option>`).join('');
-const seg=(id,opts,sel)=>`<div class="seg" id="${id}">${opts.map(o=>`<button type="button" data-v="${o[0]}"${o[0]===sel?' class="on"':''}>${o[1]}</button>`).join('')}</div>`;
+const seg=(id,opts,sel)=>`<div class="seg" id="${id}">${opts.map(o=>`<button type="button" class="btn ghost${o[0]===sel?' on':''}" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>`;
 function segWire(bg){bg.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));});}
 const segVal=(bg,id)=>{const b=$('#'+id+' .on',bg);return b?b.dataset.v:null;};
 function reinitItem(r){
@@ -1772,13 +1841,13 @@ function checks(r){
  if(r.rec==='lieu')need(has('refcom')||has('sub'),'Substitute text is uploaded.','Substitute text is missing. Upload it as "RefCom recommendation".');
  return o;
 }
-function mgItemForm(r){
- const nw=!r,x=r||{kind:null,id:'',title:'',rec:'adopt'},pr=!nw&&hasProgress(r),live=!nw&&r.id===S.resId;
+function mgItemForm(r,done){
+ const nw=!r,x=r||{kind:null,id:'',title:'',rec:''},pr=!nw&&hasProgress(r),live=!nw&&r.id===S.resId;
  const bg=modal(nw?'Add item':'Edit item',
   `<label>Type</label>${seg('fKind',[['resolution','Resolution'],['report','Report']],x.kind)}
-  <label>Number</label><input type="text" id="fNum" value="${esc(x.id)}"${pr?' disabled':''} placeholder="e.g. 211, GC-A, or a late-item number">
+  <label>Number</label><input type="text" id="fNum" value="${esc(x.id)}"${pr?' disabled':''} placeholder="e.g. 211 or GC-A">
   <label>Title</label><input type="text" id="fTitle" value="${esc(x.title)}">
-  <label>Recommendation</label><select id="fRec"${pr?' disabled':''}>${recOpts(x.rec)}</select>
+  <label>Recommendation</label><select id="fRec"${pr?' disabled':''}>${nw?'<option value="">Choose...</option>':''}${recOpts(x.rec)}</select>
   ${nw?'<label>Add to</label>'+seg('fSec',[['a','Extracted Items'],['c','Consent Calendar']],null):''}
   ${pr?'<div class="mi">This item has votes or a status, so its number and recommendation are locked.</div>':''}
   ${live?'<div class="mi">This is the active item on the public screen. Changes show there immediately.</div>':''}`,
@@ -1789,17 +1858,24 @@ function mgItemForm(r){
    if(nw&&!sec){toast('Choose Extracted Items or Consent Calendar.');return false;}
    const id=pr?r.id:$('#fNum',bg).value.trim(),title=$('#fTitle',bg).value.trim()||'(untitled)',rec=pr?r.rec:$('#fRec',bg).value;
    if(!id){toast('Enter a number.');return false;}
+   if(!rec){toast('Choose a recommendation.');return false;}
    if(L.resolutions.some(y=>y.id===id&&y!==r)){toast('That number is already used.');return false;}
    if(nw){
     const n={id:id,kind:kind,title:title,rec:rec,docs:[],consent:sec==='c'};
     mact(()=>{placeItem(n);});
     toast('Added '+id+' to '+(n.consent?'the Consent Calendar.':'Extracted Items.'));
+    if(done)done();
    }else{
     mgSel=id;
     mact(()=>{if(r.id!==id)renumber(r,id);r.kind=kind;r.title=title;if(r.rec!==rec){r.rec=rec;reinitItem(r);}});
    }
   }}]);
  segWire(bg);
+ if(nw){
+  const go=bg.querySelectorAll('.mf .btn')[1];go.disabled=true;
+  const chk=()=>{go.disabled=!(segVal(bg,'fKind')&&segVal(bg,'fSec')&&$('#fNum',bg).value.trim()&&$('#fRec',bg).value);};
+  bg.addEventListener('click',chk);bg.addEventListener('input',chk);bg.addEventListener('change',chk);
+ }
 }
 /* Excel import */
 function colIdx(ref){const m=/^([A-Z]+)/i.exec(ref||'');if(!m)return 0;let n=0;for(const ch of m[1].toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1;}
@@ -1871,7 +1947,7 @@ function xlsxItems(rows){
 function mgImport(){
  let rows=[];
  const bg=modal('Upload item list',
-  `<div class="mi">Fill in the template, then choose the completed file here. Each row becomes one item, and the Extracted column decides which list it joins. Numbers that already exist are skipped, never overwritten.<br><a href="Blank%20Logistics%20Import%20Template.xlsx" download>Download the blank template</a></div>
+  `<div class="mi">Fill in the template, then choose the completed file here. Each row becomes one item, and the Extracted column decides which list it joins. Numbers that already exist are skipped, never overwritten. Every row needs a recommendation (None is allowed).<br><a href="Blank%20Logistics%20Import%20Template.xlsx" download>Download the blank template</a></div>
    <label>Completed spreadsheet (.xlsx)</label><input type="file" id="xlIn" accept=".xlsx"><div id="xlOut"></div>`,
   [{text:'Cancel',cls:'ghost'},{text:'Import items',fn:bg=>{
    const ok=rows.filter(r=>!r.skip);
@@ -1925,6 +2001,260 @@ function mgDelete(r){
    });
   }}]);
 }
+/* ---- document tools ---- */
+function linkDoc(res,d){
+ const link=st=>{if(d.type==='refcom')st.forEach(m=>{if((m.type==='amend1'||m.type==='lieu')&&!m.docId)m.docId=d.id;});};
+ if(res.id===S.resId){
+  link(S.stack);
+  if(!res.docs.some(x=>x.id===S.docId)){S.docId=d.id;S.scroll=0;}
+ }else if(res.prog){
+  link(res.prog.stack);
+  if(!res.docs.some(x=>x.id===res.prog.docId))res.prog.docId=d.id;
+ }
+}
+function addDocTo(rid,type,group,custom,html){
+ const res=L.resolutions.find(x=>x.id===rid);if(!res)return null;
+ const base=makeLabel(type,group,custom);let lab=base,n=2;
+ while(res.docs.some(d=>d.label===lab))lab=base+' ('+(n++)+')';
+ const d={id:uid(),label:lab,type:type,html:html};
+ res.docs.push(d);linkDoc(res,d);
+ if(JSON.stringify(res).length>950000)toast('Warning: '+resName(res)+' is nearly too large to sync.');
+ return d;
+}
+function purgeDoc(res,id){
+ res.docs=res.docs.filter(x=>x.id!==id);
+ const clr=st=>st.forEach(m=>{if(m.docId===id)m.docId=undefined;});
+ if(res.id===S.resId){clr(S.stack);if(S.docId===id){S.docId=defaultDocId(res);S.scroll=0;}}
+ if(res.prog){clr(res.prog.stack);if(res.prog.docId===id)res.prog.docId=defaultDocId(res);}
+ res.working=res.docs.some(x=>x.type==='working');res.final=res.docs.some(x=>x.type==='final');
+}
+function stripRecLines(html){
+ const b=document.createElement('div');b.innerHTML=html;
+ b.querySelectorAll('p').forEach(p=>{const t=p.textContent.trim();if(!t||/^(resolution|report)\s+[\w.-]+\s+(not\s+)?be\s+/i.test(t)||/^recommendations?:?$/i.test(t))p.remove();});
+ return b.innerHTML;
+}
+function findItemIn(txt){
+ let best=null;
+ L.resolutions.forEach(r=>{
+  if(new RegExp('(^|[^A-Za-z0-9])'+escRe(r.id)+'($|[^A-Za-z0-9])','i').test(txt)&&(!best||r.id.length>best.id.length))best=r;
+ });
+ return best?best.id:'';
+}
+function guessType(n,t){
+ n=n.toLowerCase();t=t.slice(0,400).toLowerCase();
+ if(/refcom|reference committee|recommend/.test(n))return 'refcom';
+ if(/orig/.test(n))return 'orig';
+ if(/2nd|second/.test(n))return 'a2';
+ if(/amend|author/.test(n))return 'a1';
+ if(/substitute|lieu/.test(n))return 'sub';
+ if(/recommendation\s*:|\bbe (not )?(adopted|referred|filed)|not be adopted/.test(t))return 'refcom';
+ return '';
+}
+function mkRow(name,html,target){
+ const txt=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),n=name.replace(/\.docx$/i,'');
+ return {name:name,html:html,words:txt?txt.split(' ').length:0,item:target||findItemIn(n)||findItemIn(txt.slice(0,300)),type:guessType(n,txt),group:'',label:''};
+}
+async function mgReview(files,target){
+ if(!window.JSZip){toast('Could not load the .docx reader. Check your internet connection.');return;}
+ toast('Reading '+files.length+' file(s)...');
+ const rows=[];
+ for(const f of files){
+  try{
+   const z=await JSZip.loadAsync(await f.arrayBuffer());
+   rows.push(mkRow(f.name,parseDocx(await z.file('word/document.xml').async('string')),target));
+  }catch(err){toast('Could not read '+f.name+'. Is it a .docx file?');}
+ }
+ if(!rows.length)return;
+ const bg=modal('Review documents before adding',
+  `<div class="mi">Item and type were guessed from each file's name and first lines. Check every row. Nothing is saved until you press Add documents.</div>
+   <div class="row" style="margin:0 0 6px"><button class="btn ghost sm" id="rvAdd" style="flex:none">+ Add a new item</button></div>
+   <div class="xlw"><table class="xl"><thead><tr><th>File</th><th>Item</th><th>Type</th><th>Group / author</th><th>Label (optional)</th><th></th></tr></thead><tbody id="rvBody"></tbody></table></div><div class="hint" id="rvInfo"></div>`,
+  [{text:'Cancel',cls:'ghost'},{text:'Add documents',fn:()=>{
+   if(!rows.length||rows.some(r=>!r.item||!r.type)){toast('Choose an item and a type for every row.');return false;}
+   const rk=t=>t==='refcom'?0:t==='orig'?1:2;
+   mact(()=>{rows.slice().sort((a,b)=>rk(a.type)-rk(b.type)).forEach(r=>addDocTo(r.item,r.type,r.group.trim(),r.label.trim(),r.html));});
+   toast('Added '+rows.length+' document(s).');
+  }}],{wide:true,sticky:true,noFocus:true});
+ bg.firstElementChild.classList.add('xwide');
+ const tb=$('#rvBody',bg),go=bg.querySelectorAll('.mf .btn')[1];
+ const upd=()=>{const ready=rows.filter(r=>r.item&&r.type).length;go.disabled=!rows.length||ready<rows.length;$('#rvInfo',bg).textContent=ready+' of '+rows.length+' ready.'+(ready<rows.length?' Choose an item and a type for every row.':'');};
+ const draw=()=>{
+  const io='<option value="">Choose...</option>'+L.resolutions.slice().sort(itemCmp).map(r=>`<option value="${esc(r.id)}">${esc(r.id)} - ${esc(r.title.slice(0,46))}</option>`).join('');
+  const to='<option value="">Choose...</option>'+DOC_TYPES.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('');
+  tb.innerHTML=rows.map((r,i)=>`<tr data-i="${i}"><td><b>${esc(r.name)}</b><br><span class="hint" style="margin:0">${r.words} words</span></td><td><select data-f="item">${io}</select></td><td><select data-f="type">${to}</select></td><td><input type="text" data-f="group" placeholder="e.g. Region 6"></td><td><input type="text" data-f="label" placeholder="auto"></td><td><button class="btn ghost sm" data-rm="${i}">Remove</button></td></tr>`).join('');
+  tb.querySelectorAll('tr').forEach((tr,i)=>{['item','type','group','label'].forEach(f=>{tr.querySelector('[data-f='+f+']').value=rows[i][f];});});
+  upd();
+ };
+ const onEdit=ev=>{const tr=ev.target.closest('tr'),f=ev.target.dataset.f;if(!tr||!f)return;rows[+tr.dataset.i][f]=ev.target.value;upd();};
+ tb.addEventListener('input',onEdit);tb.addEventListener('change',onEdit);
+ tb.addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(b){rows.splice(+b.dataset.rm,1);draw();}});
+ $('#rvAdd',bg).onclick=()=>mgItemForm(null,draw);
+ draw();
+}
+function replaceIn(root,find,rep){
+ if(!find)return 0;let n=0;const re=new RegExp(escRe(find),'g');
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let t;
+ while((t=tw.nextNode()))nodes.push(t);
+ nodes.forEach(nd=>{const v=nd.nodeValue,nv=v.replace(re,()=>{n++;return rep;});if(nv!==v)nd.nodeValue=nv;});
+ return n;
+}
+function mgViewDoc(did){
+ const res=mgCur(),d=res&&res.docs.find(x=>x.id===did);if(!d)return;
+ const rid=res.id,live=rid===S.resId&&S.docId===did;
+ const bg=modal('View and edit: '+esc(d.label),
+  `${live?'<div class="mi">This document is on the public screen now. Saved changes appear there immediately.</div>':''}
+   <div class="fbar" id="vfb">
+    <button type="button" class="ib" data-vf="b" title="Bold"><b>B</b></button>
+    <button type="button" class="ib" data-vf="ins" title="Underline (addition)"><u>U</u></button>
+    <button type="button" class="ib" data-vf="del" title="Strikethrough (deletion)"><s>S</s></button>
+    <button type="button" class="ib" data-vf="hl" title="Highlight (2nd-order)"><span class="hlA">A</span></button>
+    <button type="button" class="ib" data-vf="red" title="Red text"><span class="redA">A</span></button>
+    <button type="button" class="ib" data-vf="clear" title="Clear formatting"><span style="font-size:12px">Clear</span></button>
+    <span class="vsep"></span>
+    <input type="text" id="vFind" placeholder="Find"><input type="text" id="vRep" placeholder="Replace with"><button type="button" class="btn ghost sm" data-vr="1">Replace all</button>
+   </div>
+   <div class="dview" id="vbox" contenteditable="true" spellcheck="false"></div>
+   <div class="hint">Mark changes by hand: Strikethrough for deletions, Underline for additions, Highlight for 2nd-order changes. Find and replace is case-sensitive and works within one formatted run, so include spaces to be exact (find " 16 ", replace with " "). Pasted text loses its formatting, so use a .docx upload to keep it.</div>`,
+  [{text:'Cancel',cls:'ghost'},{text:'Save changes',fn:bg=>{
+   const r2=L.resolutions.find(x=>x.id===rid),d2=r2&&r2.docs.find(x=>x.id===did);
+   if(!d2){toast('That document no longer exists.');return;}
+   let html=cleanup($('#vbox',bg).innerHTML);
+   if(html&&!/<p[\s>]/.test(html))html='<p>'+html+'</p>';
+   mact(()=>{d2.html=html;});
+   toast('Saved.');
+  }}],{wide:true,sticky:true,noFocus:true});
+ bg.firstElementChild.classList.add('xwide');
+ const box=$('#vbox',bg),fb=$('#vfb',bg);
+ box.innerHTML=d.html||'<p><br></p>';
+ try{document.execCommand('defaultParagraphSeparator',false,'p');}catch(e){}
+ fb.addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
+ fb.addEventListener('click',e=>{
+  const f=e.target.closest('[data-vf]');if(f){applyFmt(f.dataset.vf,box);return;}
+  if(e.target.closest('[data-vr]')){
+   const n=replaceIn(box,$('#vFind',bg).value,$('#vRep',bg).value);
+   toast(n?'Replaced '+n+' match(es).':'No matches found.');
+  }
+ });
+ box.addEventListener('paste',e=>{
+  e.preventDefault();
+  const t=((e.clipboardData||window.clipboardData).getData('text/plain')||'');
+  t.split(/\r?\n/).forEach((ln,i)=>{if(i)document.execCommand('insertParagraph');if(ln)document.execCommand('insertText',false,ln);});
+ });
+ box.focus();
+}
+function mgDocInfo(did){
+ const res=mgCur(),d=res&&res.docs.find(x=>x.id===did);if(!d)return;
+ const rid=res.id,fixed=d.type==='working'||d.type==='final';
+ modal('Document details',
+  `<label>Label</label><input type="text" id="edLabel" value="${esc(d.label)}">`
+  +(fixed?'<div class="mi">This document is generated by the app, so only its label can be changed.</div>'
+   :`<label>Type</label><select id="edType">${DOC_TYPES.map(t=>`<option value="${t[0]}"${t[0]===d.type?' selected':''}>${t[1]}</option>`).join('')}</select>`),
+  [{text:'Cancel',cls:'ghost'},{text:'Save',fn:bg=>{
+   const label=$('#edLabel',bg).value.trim();
+   if(!label){toast('Enter a label.');return false;}
+   const tp=fixed?d.type:$('#edType',bg).value;
+   const r2=L.resolutions.find(x=>x.id===rid),d2=r2&&r2.docs.find(x=>x.id===did);if(!d2)return;
+   mact(()=>{d2.label=label;if(tp!==d2.type){d2.type=tp;linkDoc(r2,d2);}});
+  }}]);
+}
+function mgDocFrom(did){
+ const res=mgCur(),d=res&&res.docs.find(x=>x.id===did);if(!d)return;
+ const rid=res.id;
+ const bg=modal('Create a document from this one',
+  `<p class="mq">Source: <b>${esc(d.label)}</b></p>
+   <div class="mgtl"><button class="btn ghost" data-k="copy">Exact copy</button><div class="hint">A duplicate you can then mark up as a new amendment.</div></div>
+   <div class="mgtl"><button class="btn ghost" data-k="orig">Original language (reject all changes)</button><div class="hint">Removes underlined additions, restores struck text, clears highlights, and drops the "Resolution ... be ..." line. Use it on a RefCom or amendment document to produce the original text.</div></div>
+   <div class="mgtl"><button class="btn ghost" data-k="acc">Text as amended (accept all changes)</button><div class="hint">Applies every strike and underline to produce clean wording. Saved as an "Other" document.</div></div>`,
+  [{text:'Cancel',cls:'ghost'}]);
+ bg.addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;bg.remove();
+  const r2=L.resolutions.find(x=>x.id===rid),d2=r2&&r2.docs.find(x=>x.id===did);if(!d2)return;
+  let t='other',lab=d2.label+' (copy)',h=d2.html;
+  if(k==='copy'){t=(d2.type==='working'||d2.type==='final')?'other':d2.type;}
+  else if(k==='orig'){t='orig';lab='Original Language';h=stripRecLines(reject(d2.html,'first'));}
+  else{lab=d2.label+' (changes accepted)';h=accept(d2.html,'all');}
+  mact(()=>{addDocTo(rid,t,'',lab,h);});
+  toast('Created "'+lab+'".');
+ });
+}
+function mgDocDel(did){
+ const res=mgCur(),d=res&&res.docs.find(x=>x.id===did);if(!d)return;
+ const rid=res.id,live=rid===S.resId&&S.docId===did;
+ modal('Remove document',`<p class="mq">Remove <b>${esc(d.label)}</b> from ${esc(resName(res))}?</p>
+  <div class="mi">${live?'It is on the public screen now, so the screen will switch to another document. ':''}This deletes the document text and cannot be undone here. Keep your original .docx file or a backup.</div>`,
+  [{text:'Keep document',cls:'ghost'},{text:'Remove document',cls:'bad',fn:()=>{
+   const r2=L.resolutions.find(x=>x.id===rid);if(r2)mact(()=>{purgeDoc(r2,did);});
+  }}]);
+}
+function mgNewDoc(){
+ const res=mgCur();if(!res)return;const rid=res.id;
+ modal('New blank document',
+  `<label>Type</label><select id="ndType"><option value="">Choose...</option>${DOC_TYPES.map(t=>`<option value="${t[0]}">${t[1]}</option>`).join('')}</select>
+   <label>Group / author (e.g. Region 6)</label><input type="text" id="ndGroup"><label>Custom label (optional)</label><input type="text" id="ndLabel">`,
+  [{text:'Cancel',cls:'ghost'},{text:'Create and open',fn:bg=>{
+   const t=$('#ndType',bg).value;if(!t){toast('Choose a type.');return false;}
+   let nd=null;
+   mact(()=>{nd=addDocTo(rid,t,$('#ndGroup',bg).value.trim(),$('#ndLabel',bg).value.trim(),'');});
+   if(nd)setTimeout(()=>mgViewDoc(nd.id),0);
+  }}]);
+}
+/* backup, restore, reset progress */
+function saveBackup(){
+ const d=new Date(),p=n=>String(n).padStart(2,'0');
+ const name='mss-backup-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'.json';
+ dl(name,JSON.stringify({app:'mss-logistics',v:1,L:L,S:S}),'application/json');
+ toast('Backup saved: '+name);
+}
+function readBackup(f){
+ const rd=new FileReader();
+ rd.onload=()=>{
+  let data;try{data=JSON.parse(rd.result);}catch(x){toast('That file is not a valid backup.');return;}
+  if(!data||data.app!=='mss-logistics'||!data.L||!Array.isArray(data.L.resolutions)||!data.S){toast('That file is not a backup from this app.');return;}
+  const nd=data.L.resolutions.reduce((a,r)=>a+r.docs.length,0);
+  modal('Restore backup',`<div class="mi">This replaces <b>everything</b> on every laptop (items, documents, votes, log) with the backup: ${data.L.resolutions.length} item(s), ${nd} document(s). This cannot be undone. Save a backup of the current data first if unsure.</div><label>Type RESTORE to confirm</label><input type="text" id="rsT2">`,
+   [{text:'Cancel',cls:'ghost'},{text:'Restore',cls:'bad',fn:bg=>{
+    if($('#rsT2',bg).value.trim()!=='RESTORE'){toast('Type RESTORE to confirm.');return false;}
+    restoreBackup(data);
+   }}]);
+ };
+ rd.readAsText(f);
+}
+async function restoreBackup(data){
+ try{
+  const snap=await getDocs(collection(db,'meeting'));
+  await Promise.all(snap.docs.map(d=>deleteDoc(d.ref)));
+ }catch(e){toast('Restore failed: '+(e.code||e.message));return;}
+ await new Promise(r=>setTimeout(r,400));
+ L={resolutions:data.L.resolutions};S=Object.assign(emptyState(),data.S);
+ S.voting=false;S.timer.running=false;S.timer.remaining=S.timer.limit;
+ sent={};order=null;hist.length=0;fut.length=0;mgSel=null;
+ ensureCurrent();syncOut();renderAll();toast('Backup restored.');
+}
+function mgResetProg(){
+ modal('Reset meeting progress','<div class="mi">This clears every vote, status, log entry, Working and FINAL document, and floor-amendment copy, for all laptops. Items, documents you uploaded, and the extracted/consent split are kept.</div><label>Type RESET to confirm</label><input type="text" id="rpT">',
+  [{text:'Cancel',cls:'ghost'},{text:'Reset progress',cls:'bad',fn:bg=>{
+   if($('#rpT',bg).value.trim()!=='RESET'){toast('Type RESET to confirm.');return false;}
+   mact(()=>{
+    L.resolutions.forEach(r=>{r.docs=r.docs.filter(d=>!d.edited&&d.type!=='working'&&d.type!=='final');r.working=false;r.final=false;delete r.prog;});
+    S=Object.assign(emptyState(),{full:S.full,card:S.card,timerOn:S.timerOn,track:S.track,cardF:S.cardF,cw:S.cw});
+   });
+   toast('Progress reset.');
+  }}]);
+}
+function mgTools(){
+ const bg=modal('Backup and reset',
+  `<div class="mgtl"><button class="btn ghost" data-t="save">Save backup file</button><div class="hint">Downloads every item, document, and the current meeting state to your computer. Do this before the meeting and after each big preparation session.</div></div>
+   <div class="mgtl"><button class="btn ghost" data-t="restore">Restore from a backup file</button><div class="hint">Replaces everything on every laptop with the contents of a backup.</div></div>
+   <div class="mgtl"><button class="btn ghost" data-t="prog">Reset meeting progress (keep documents)</button><div class="hint">Use after a rehearsal to return every item to its starting state.</div></div>`,
+  [{text:'Close',cls:'ghost'}]);
+ bg.addEventListener('click',e=>{
+  const b=e.target.closest('[data-t]');if(!b)return;const k=b.dataset.t;
+  if(k==='save')saveBackup();
+  else if(k==='restore'){bg.remove();$('#bkFile').click();}
+  else if(k==='prog'){bg.remove();setTimeout(mgResetProg,0);}
+ });
+}
+/* ---- manager screen ---- */
 function mgClick(e){
  const sm=$('#smenu');
  if(sm&&!e.target.closest('.sortw'))sm.style.display='none';
@@ -1932,18 +2262,26 @@ function mgClick(e){
  if(o){mgF.sort=o.dataset.sort;if(sm)sm.style.display='none';renderMgr();return;}
  const b=e.target.closest('[data-m]');
  if(b){
-  const a=b.dataset.m;
+  const a=b.dataset.m,id=b.dataset.id;
   if(a==='menu'){location.hash='';location.reload();}
   else if(a==='signout')doSignOut();
   else if(a==='add')mgItemForm(null);
   else if(a==='import')mgImport();
+  else if(a==='upl'){mgUpTarget=b.dataset.t==='item'?mgSel:null;$('#mgFile').click();}
+  else if(a==='tools')mgTools();
   else if(a==='edit')mgItemForm(mgCur());
   else if(a==='move'){const r=mgCur();if(r)mgMoveTo(r.id,!r.consent);}
   else if(a==='del')mgDelete(mgCur());
   else if(a==='home'){mgSel=null;renderMgr();}
+  else if(a==='dview')mgViewDoc(id);
+  else if(a==='dinfo')mgDocInfo(id);
+  else if(a==='dfrom')mgDocFrom(id);
+  else if(a==='ddel')mgDocDel(id);
+  else if(a==='newdoc')mgNewDoc();
+  else if(a==='inc'){mgF.miss=!mgF.miss;renderMgr();}
   else if(a==='sortmenu'&&sm)sm.style.display=sm.style.display==='block'?'none':'block';
   else if(a==='ob')H.order();
-  else if(a==='reset'){mgF.q='';mgF.miss=false;mgF.sort='numA';$('#mgQ').value='';$('#mgMiss').checked=false;renderMgr();}
+  else if(a==='reset'){mgF.q='';mgF.miss=false;mgF.sort='numA';$('#mgQ').value='';renderMgr();}
   return;
  }
  if(Date.now()-mgNoClick<400)return;
@@ -1972,17 +2310,37 @@ function mgDown(e){
 }
 function buildManager(){
  document.body.style.background='';
- $('#app').innerHTML=`<div class="lg"><header class="top"><button class="brand brandbtn" data-m="menu" title="Main menu">AMA-MSS <b>Document Manager</b></button><div class="itemhd"></div><span class="chip" id="chip"></span>
+ $('#app').innerHTML=`<div class="lg"><header class="top mgp"><button class="brand brandbtn" data-m="menu" title="Main menu">AMA-MSS <b>Assembly</b></button><div class="mgtitle">Document Manager</div><div class="itemhd"></div><span class="chip" id="chip"></span>
   <button class="tbtn" data-m="menu">${ic('home')}<span class="lb">Main menu</span></button>
   <button class="tbtn" data-m="signout">${ic('out')}<span class="lb">Sign out</span></button></header>
-  <div class="mgbody"><div class="mgl" id="mgl"></div><div class="mgr" id="mgr">
-   <div class="mgf" id="mgfbar"><input type="text" id="mgQ" placeholder="Search by number or title">
-    <div class="sortw"><button class="btn ghost sm" id="mgSortBtn" data-m="sortmenu">Sort</button><div class="smenu" id="smenu">${SORTS.map(s=>`<button data-sort="${s[0]}">${s[1]}</button>`).join('')}</div></div>
-    <label><input type="checkbox" id="mgMiss"> Incomplete only</label>
-    <button class="btn ghost sm" data-m="ob">Order of Business</button><button class="btn ghost sm" data-m="reset">Reset view</button></div>
-   <div id="mgview"></div></div></div></div>`;
+  <div class="mgbody"><div class="mgl" id="mgl" style="width:${UI.mw||460}px">
+    <div class="mgfix" id="mgfix">
+     <div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="import">Upload list</button></div>
+     <div class="row"><button class="btn ghost" data-m="upl">Upload documents</button><button class="btn ghost" data-m="tools">Backup &amp; reset</button></div>
+     <div class="mgh" style="margin:14px 2px 6px">All Items<small id="mgcount"></small></div>
+     <div class="ghead nogrip"><span class="h-n">Number</span><span class="h-t">Title</span><span class="h-d">Incomplete</span><span class="h-r">Recommendation</span></div>
+    </div>
+    <div class="mgscroll" id="mgscroll"></div></div>
+   <div class="sbs" id="mgsbs" title="Drag to resize the panel"><i></i><i></i><i></i></div>
+   <div class="mgr" id="mgr">
+    <div class="mgf" id="mgfbar"><input type="text" id="mgQ" placeholder="Search by number or title">
+     <div class="mgfr"><div class="sortw"><button class="btn ghost" id="mgSortBtn" data-m="sortmenu">${ic('sort')}Sort</button><div class="smenu" id="smenu">${SORTS.map(s=>`<button data-sort="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+      <button class="btn ghost" id="mgInc" data-m="inc">Show Incomplete</button>
+      <button class="btn ghost" data-m="ob">Order of Business</button>
+      <button class="btn ghost" data-m="reset">Reset view</button></div></div>
+    <div id="mgview"></div></div></div>
+   <input type="file" id="mgFile" accept=".docx" multiple style="display:none"><input type="file" id="bkFile" accept=".json" style="display:none"></div>`;
  $('#mgQ').oninput=e=>{mgF.q=e.target.value;renderMgr();};
- $('#mgMiss').onchange=e=>{mgF.miss=e.target.checked;renderMgr();};
+ $('#mgFile').onchange=e=>{const fs=Array.from(e.target.files);e.target.value='';if(fs.length)mgReview(fs,mgUpTarget);};
+ $('#bkFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)readBackup(f);};
+ const sbs=$('#mgsbs');
+ sbs.addEventListener('pointerdown',e=>{
+  e.preventDefault();sbs.setPointerCapture(e.pointerId);
+  const x0=e.clientX,w0=$('#mgl').offsetWidth;
+  const mv=ev=>{const w=Math.min(680,Math.max(300,w0+ev.clientX-x0));$('#mgl').style.width=w+'px';UI.mw=w;};
+  const up=()=>{sbs.removeEventListener('pointermove',mv);sbs.removeEventListener('pointerup',up);sbs.removeEventListener('pointercancel',up);localStorage.setItem(KU,JSON.stringify(UI));};
+  sbs.addEventListener('pointermove',mv);sbs.addEventListener('pointerup',up);sbs.addEventListener('pointercancel',up);
+ });
  $('#app').addEventListener('click',mgClick);
  $('#app').addEventListener('pointerdown',mgDown);
 }
@@ -2014,16 +2372,16 @@ function globalHTML(ag,cs){
  return `<div class="gcols">${col('Extracted Items','gAgenda',ag)}${col('Consent Calendar','gCons',cs)}</div><div class="hint" style="flex:none">Drag the handle on a row into the other list to move it. Click a row to open it. To change the official order of business, use the Order of Business button.</div>`;
 }
 function renderMgr(){
- const l=$('#mgl'),v=$('#mgview');if(!l||!v)return;
- const sa=$('#gAgenda'),sc=$('#gCons'),ta=sa?sa.scrollTop:0,tc=sc?sc.scrollTop:0;
+ const lsEl=$('#mgscroll'),v=$('#mgview');if(!lsEl||!v)return;
+ const ls=lsEl.scrollTop,vs=v.classList.contains('det')?v.scrollTop:0;
+ const sa=$('#gAgenda'),sc2=$('#gCons'),ta=sa?sa.scrollTop:0,tc=sc2?sc2.scrollTop:0;
  const cur=mgCur();if(!cur)mgSel=null;
  const ag=agendaList(),cs=L.resolutions.filter(x=>x.consent),all=L.resolutions.slice().sort(itemCmp);
- l.innerHTML=`<div class="mgstick"><div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="import">Upload list</button></div><div class="row"><button class="btn ghost sm" data-m="home">Overview of all items</button></div>
-  <div class="mgh" style="margin:12px 2px 6px">All Items<small>${all.length} item(s)</small></div>
-  <div class="ghead nogrip"><span class="h-n">Number</span><span class="h-t">Title</span><span class="h-d">Incomplete</span><span class="h-r">Recommendation</span></div></div>
-  ${all.map(x=>mrow(x,false)).join('')||'<div class="hint">No items yet.</div>'}`;
- const sb=$('#mgSortBtn');if(sb)sb.textContent='Sort: '+(SORTS.find(s=>s[0]===mgF.sort)||SORTS[0])[1];
+ $('#mgcount').textContent=all.length+' item(s)';
+ lsEl.innerHTML=all.map(x=>mrow(x,false)).join('')||'<div class="hint">No items yet.</div>';
+ lsEl.scrollTop=ls;
  document.querySelectorAll('#smenu button').forEach(b=>b.classList.toggle('on',b.dataset.sort===mgF.sort));
+ $('#mgInc').classList.toggle('on',mgF.miss);
  $('#mgfbar').style.display=cur?'none':'flex';
  if(!cur){
   v.className='';v.innerHTML=globalHTML(ag,cs);
@@ -2034,13 +2392,18 @@ function renderMgr(){
  const ck=checks(cur),pct=Math.min(100,Math.round(JSON.stringify(cur).length/9500));
  const docs=orderedDocs(cur).map(d=>{
   const w=d.html.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
-  return `<div class="mdoc"><span class="l">${esc(d.label)}</span><span class="tag">${TL[d.type]||''}</span><small>${w} words \u00b7 ${Math.max(1,Math.round(d.html.length/1024))} KB</small></div>`;
+  const id=esc(d.id);
+  return `<div class="mdoc"><span class="l">${esc(d.label)}</span><span class="tag">${TL[d.type]||''}</span><small>${w} words \u00b7 ${Math.max(1,Math.round(d.html.length/1024))} KB</small>
+   <span class="acts"><button class="btn ghost sm" data-m="dview" data-id="${id}">View / edit</button><button class="btn ghost sm" data-m="dinfo" data-id="${id}">Details</button><button class="btn ghost sm" data-m="dfrom" data-id="${id}">Duplicate / derive</button><button class="btn ghost sm" data-m="ddel" data-id="${id}" style="color:var(--bad)">Remove</button></span></div>`;
  }).join('')||'<div class="hint" style="margin-top:0">No documents yet.</div>';
  v.innerHTML=`<div class="mgcard"><div class="mgt">${esc(resName(cur))}</div><div class="mgs">${esc(cur.title)}</div>
   <div class="kv"><b>Recommendation</b><span>${recTag(cur.rec)}</span><b>Section</b><span>${cur.consent?'Consent Calendar':'Extracted Items'}</span><b>Documents</b><span>${cur.docs.length}</span><b>Status</b><span>${esc(statusOf(cur)||'Not yet taken up')}</span></div>
   <div class="row"><button class="btn ghost sm" data-m="home">Back to overview</button><button class="btn ghost sm" data-m="edit">Edit details</button><button class="btn ghost sm" data-m="move">${cur.consent?'Move to Extracted Items':'Move to Consent Calendar'}</button><button class="btn ghost sm" data-m="del" style="color:var(--bad)">Delete item</button></div></div>
   <div class="mgcard"><h4>Checklist</h4>${ck.map(c=>`<div class="ck ${c.ok?'ok':'warn'}"><i>${c.ok?'OK':'NEEDED'}</i><span>${esc(c.msg)}</span></div>`).join('')}</div>
-  <div class="mgcard"><h4>Documents</h4>${docs}<div class="hint">Uploading and editing documents here is coming in the next batch. For now, upload from the Control Panel.</div><div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
+  <div class="mgcard"><h4>Documents</h4>
+   <div class="row" style="margin:0 0 12px"><button class="btn sm" data-m="upl" data-t="item">Upload .docx files</button><button class="btn ghost sm" data-m="newdoc">+ New blank document</button></div>
+   ${docs}<div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
+ v.scrollTop=vs;
  renderChip();
 }
 /* ---------- render ---------- */
