@@ -202,7 +202,7 @@ button.ob-i:hover{background:var(--pl)} .ob-i.on{border:2px solid var(--p);backg
 .mdoc{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;font-size:14px}
 .mdoc .l{flex:1} .mdoc small{color:var(--mut)}
 textarea.ta{width:100%;min-height:200px;padding:9px;border:1px solid var(--pm);border-radius:9px;font:inherit}
-</style></head><body>
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border:1px solid var(--pm);background:#fff;color:var(--p);border-radius:9px;font-weight:700}.seg button:hover{background:var(--pl)}.seg button.on{background:var(--p);color:#fff;border-color:var(--p)} .mgstick{position:sticky;top:0;z-index:3;background:#ece8f2;padding-bottom:6px} .mgl .ob-i,.gl .ob-i{padding:8px 12px;gap:10px}.mgl .ob-row,.gl .ob-row{margin-bottom:5px} .mgrow .ob-n{min-width:64px;font-size:17px}.mgl .ob-t,.gl .ob-t{font-size:13.5px} .mgf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px} .mgf input[type=text]{flex:1;min-width:200px;padding:9px;border:1px solid var(--pm);border-radius:9px} .mgf select{padding:9px;border:1px solid var(--pm);border-radius:9px;background:#fff} .mgf label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin:0} .gcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} .gl{min-height:70px;max-height:calc(100vh - 300px);overflow-y:auto;scrollbar-width:thin;border-radius:10px;padding:2px} .gl:empty::before{content:"Drop items here";display:block;text-align:center;color:var(--mut);font-size:13px;padding:22px;border:2px dashed var(--pm);border-radius:10px} .ghead{display:flex;gap:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:0 12px 6px 46px} .ghead span:first-child{min-width:64px}.ghead span:nth-child(2){flex:1} </style></head><body>
 <div id="app"><div class="loading">Loading…</div></div><div id="toast"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -337,7 +337,7 @@ const M={
  postpone:{name:'Postpone to Time Certain',rank:5,thr:'Majority',desc:'Delay this item until a stated time or event.',yes:'The item is delayed until the stated time.',no:'Discussion continues now.',ph:'to when? e.g. 2:00 PM'},
  limit:{name:'Limit / Extend Debate',rank:6,thr:'2/3',desc:'Change the limits on testimony.',yes:'The new debate limits take effect.',no:'The current limits stay.',ph:'time per testimony, e.g. 60 or 1:30'},
  close:{name:'Close Debate & Vote Immediately',rank:7,thr:'2/3',desc:'End debate and vote now on the pending motion(s).',yes:'Debate ends and the vote is taken immediately.',no:'Debate continues.',ph:'optional: on all pending motions'},
- reconsider:{name:'Reconsider',rank:0,thr:'Majority',desc:'Bring back an item that was already decided so the Assembly can vote on it again.',yes:'The earlier final vote is undone and the item returns to the Assembly.',no:'The earlier decision stands.',ph:'optional note'},
+ file:{name:'File',rank:1,thr:'Majority',desc:'Accept the report for the record. No further action is taken.',yes:'The report is filed.',no:'The report is not filed.',ph:'optional note'},  reconsider:{name:'Reconsider',rank:0,thr:'Majority',desc:'Bring back an item that was already decided so the Assembly can vote on it again.',yes:'The earlier final vote is undone and the item returns to the Assembly.',no:'The earlier decision stands.',ph:'optional note'},
  suspend:{name:'Suspend the Rules',rank:8,thr:'2/3',desc:'Temporarily set aside a procedural rule for one stated purpose.',yes:'The rule is suspended for the stated purpose only.',no:'The rules stay in effect.',ph:'purpose, e.g. allow a guest to testify'},
  para:{name:'Consider by Paragraph',rank:8,thr:'Majority',desc:'Debate and vote on the item one resolved clause at a time, then vote on the whole.',yes:'Each clause is considered in turn, then the whole item returns for a final vote.',no:'The item is considered as a whole.',ph:'optional note'},
  other:{name:'Other Motion',rank:8,thr:'Majority',desc:'',yes:'',no:'',ph:'optional note'}
@@ -348,7 +348,7 @@ function mo(e){
  if(e.type==='other')return Object.assign({},b,{name:e.name||b.name,thr:e.thr||b.thr,desc:e.desc||'',yes:e.yes||'',no:e.no||''});
  return b;
 }
-const RECS={adopt:'Adopt',notadopt:'Not Adopt',amended:'Adopt as Amended',lieu:'Adopt in Lieu',refer:'Refer'};
+const RECS={adopt:'Adopt',notadopt:'Not Adopt',amended:'Adopt as Amended',lieu:'Adopt in Lieu',refer:'Refer',file:'File',none:'None (late item)'};
 const ORDER=['refcom','orig','a1','a2','sub','working','final','other'];
 const TL={refcom:'RefCom',orig:'Original',a1:'1st-order',a2:'2nd-order',sub:'Substitute',working:'Working',final:'FINAL',other:'Other'};
 const tagFor=d=>d.label.toLowerCase().indexOf(TL[d.type].toLowerCase())>=0?'':'<span class="tag">'+TL[d.type]+'</span>';
@@ -395,7 +395,7 @@ function seed(){
 
 /* ---------- helpers ---------- */
 function initStack(res){
- const ref=res.docs.find(d=>d.type==='refcom');const id=ref?ref.id:undefined;
+ const ref=res.docs.find(d=>d.type==='refcom');const id=ref?ref.id:undefined;  if(res.rec==='none')return [];  if(res.rec==='file')return [{type:'file'}];
  if(res.rec==='amended') return [{type:'adopt'},{type:'amend1',docId:id}];
  if(res.rec==='lieu') return [{type:'lieu',docId:id}];
  if(res.rec==='refer') return [{type:'adopt'},{type:'refer'}];
@@ -631,7 +631,7 @@ function applyResult(passed){
     else{S.status='Substitute failed. No motion on the floor.';S.stack=S.stack.filter(x=>x.type==='reconsider');setDoc2(defaultDocId(res));}
     break;
    case 'refer':
-    if(passed)finish('Referred to study');else setDoc2(defaultDocId(res));
+    if(passed)finish('Referred to study');else setDoc2(defaultDocId(res));     break;    case 'file':     if(passed)finish('Filed');else{S.status='Not filed. No motion on the floor.';S.stack=S.stack.filter(x=>x.type==='reconsider');}
     break;
    case 'postpone':
     if(passed)finish('Postponed '+(top.detail||''));
@@ -1180,7 +1180,7 @@ const H={
     :'<div class="obbar"><span>Click an item to make it the active item of business.</span><button class="btn ghost sm" data-ob="start">Change Order of Business</button></div>';
    $('#obList',bg).innerHTML=agendaList().length?agendaList().map(r=>{
     const st=statusOf(r),kind=r.kind==='report'?'Report':'Resolution';
-    const inner=`<span class="ob-n">${esc(r.id)}</span><span class="ob-t"><b>${kind}</b> \u2013 ${esc(r.title)}</span>${st?`<span class="tag">${esc(st)}</span>`:''}`;
+    const inner=`<span class="ob-n">${esc(r.id)}</span><span class="ob-t">${esc(r.title)}</span>${st?`<span class="tag">${esc(st)}</span>`:''}`;
     return reorder
      ?`<div class="ob-row" data-id="${esc(r.id)}"><div class="ob-i ro"><span class="ob-grip" title="Drag to reorder">${ic('grip')}</span>${inner}</div></div>`
      :`<div class="ob-row"><button class="ob-i${r.id===S.resId?' on':''}" data-res="${esc(r.id)}">${inner}</button></div>`;
@@ -1322,22 +1322,32 @@ const H={
  redo(){flushEdit();const h=fut.pop();if(!h){toast('Nothing to redo.');return;}hist.push(snapAll());restore(h);},
  openPublic(){window.open(location.href.split('#')[0].split('?')[0]+'#public','mss_public','width=1280,height=720');}
 };
-
 /* ---------- consent calendar + document manager ---------- */
-let mgSel=null;
+let mgSel=null,mgNoClick=0;
+const mgF={q:'',rec:'',miss:false};
 const agendaList=()=>L.resolutions.filter(r=>!r.consent);
 const hasProgress=r=>!!(r.working||r.final||S.log.some(l=>l.id===r.id)||(r.id===S.resId?S.status:(r.prog&&r.prog.status)));
+const natCmp=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});
+const itemCmp=(a,b)=>a.kind!==b.kind?(a.kind==='report'?1:-1):natCmp(a.id,b.id);
 function moveToAgenda(r){
  r.consent=false;
  L.resolutions=L.resolutions.filter(x=>x!==r);
  let i=L.resolutions.length;while(i>0&&L.resolutions[i-1].consent)i--;
  L.resolutions.splice(i,0,r);
 }
+function placeItem(r){
+ const rest=L.resolutions.filter(x=>x!==r),same=rest.filter(x=>!!x.consent===!!r.consent);
+ const nxt=same.find(x=>itemCmp(r,x)<0);let at;
+ if(nxt)at=rest.indexOf(nxt);
+ else if(same.length)at=rest.indexOf(same[same.length-1])+1;
+ else{const fc=rest.findIndex(x=>x.consent);at=(r.consent||fc<0)?rest.length:fc;}
+ rest.splice(at,0,r);L.resolutions=rest;
+}
 function drawCons(bg,reorder){
  const el=$('#obCons',bg);if(!el)return;
  const c=L.resolutions.filter(r=>r.consent);
  el.innerHTML=c.length?'<div class="cchd">Consent Calendar<small>Not debated unless extracted</small></div>'+c.map(r=>
-  `<div class="ob-row"><div class="ob-i ro"><span class="ob-n">${esc(r.id)}</span><span class="ob-t"><b>${r.kind==='report'?'Report':'Resolution'}</b> \u2013 ${esc(r.title)}</span><span class="tag">${esc(RECS[r.rec]||'')}</span>${reorder?'':`<button class="btn ghost sm" data-ex="${esc(r.id)}">Extract</button>`}</div></div>`).join(''):'';
+  `<div class="ob-row"><div class="ob-i ro"><span class="ob-n">${esc(r.id)}</span><span class="ob-t">${esc(r.title)}</span><span class="tag">${esc(RECS[r.rec]||'')}</span>${reorder?'':`<button class="btn ghost sm" data-ex="${esc(r.id)}">Extract</button>`}</div></div>`).join(''):'';
 }
 function extractItem(id,done){
  const r=L.resolutions.find(x=>x.id===id);if(!r)return;
@@ -1348,6 +1358,9 @@ function extractItem(id,done){
 function mact(fn){fn();ensureCurrent();queueOut(250);renderAll();}
 const mgCur=()=>L.resolutions.find(r=>r.id===mgSel);
 const recOpts=sel=>Object.keys(RECS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${RECS[k]}</option>`).join('');
+const seg=(id,opts,sel)=>`<div class="seg" id="${id}">${opts.map(o=>`<button type="button" data-v="${o[0]}"${o[0]===sel?' class="on"':''}>${o[1]}</button>`).join('')}</div>`;
+function segWire(bg){bg.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));});}
+const segVal=(bg,id)=>{const b=$('#'+id+' .on',bg);return b?b.dataset.v:null;};
 function reinitItem(r){
  delete r.prog;
  if(r.id===S.resId){const p=startProg(r);S.stack=p.stack;S.docId=p.docId;S.status='';S.voting=false;S.scroll=0;}
@@ -1375,54 +1388,63 @@ function parseList(t){
  t.split(/\r?\n/).forEach(line=>{
   const m=line.trim().match(/^(?:(resolution|report)\s+)?([\w.\-]+?)\s*[-\u2013\u2014:.)]\s+(.+)$/i);
   if(!m||seen.has(m[2]))return;
-  seen.add(m[2]);out.push({id:m[2],kind:/^report$/i.test(m[1]||'')?'report':'resolution',title:m[3].trim()});
+  const px=(m[1]||'').toLowerCase(),kind=px?px:(/[a-z]/i.test(m[2])?'report':'resolution');
+  seen.add(m[2]);out.push({id:m[2],kind:kind,title:m[3].trim()});
  });
  return out;
 }
 function mgItemForm(r){
- const nw=!r,x=r||{kind:'resolution',id:'',title:'',rec:'adopt'},pr=!nw&&hasProgress(r),live=!nw&&r.id===S.resId;
- modal(nw?'Add item':'Edit item',
-  `<label>Type</label><select id="fKind"><option value="resolution"${x.kind==='resolution'?' selected':''}>Resolution</option><option value="report"${x.kind==='report'?' selected':''}>Report</option></select>
-  <label>Number</label><input type="text" id="fNum" value="${esc(x.id)}"${pr?' disabled':''}>
+ const nw=!r,x=r||{kind:null,id:'',title:'',rec:'adopt'},pr=!nw&&hasProgress(r),live=!nw&&r.id===S.resId;
+ const bg=modal(nw?'Add item':'Edit item',
+  `<label>Type</label>${seg('fKind',[['resolution','Resolution'],['report','Report']],x.kind)}
+  <label>Number</label><input type="text" id="fNum" value="${esc(x.id)}"${pr?' disabled':''} placeholder="e.g. 211, GC-A, or a late-item number">
   <label>Title</label><input type="text" id="fTitle" value="${esc(x.title)}">
   <label>RefCom recommendation</label><select id="fRec"${pr?' disabled':''}>${recOpts(x.rec)}</select>
-  ${nw?'<label>Add to</label><select id="fSec"><option value="a">Order of Business</option><option value="c">Consent Calendar</option></select>':''}
+  ${nw?'<label>Add to</label>'+seg('fSec',[['a','Order of Business'],['c','Consent Calendar']],null):''}
   ${pr?'<div class="mi">This item has votes or a status, so its number and recommendation are locked.</div>':''}
   ${live?'<div class="mi">This is the active item on the public screen. Changes show there immediately.</div>':''}`,
   [{text:'Cancel',cls:'ghost'},{text:nw?'Add item':'Save',fn:bg=>{
-   const id=pr?r.id:$('#fNum',bg).value.trim(),title=$('#fTitle',bg).value.trim()||'(untitled)',kind=$('#fKind',bg).value,rec=pr?r.rec:$('#fRec',bg).value;
+   const kind=segVal(bg,'fKind');
+   if(!kind){toast('Choose Resolution or Report.');return false;}
+   const sec=nw?segVal(bg,'fSec'):null;
+   if(nw&&!sec){toast('Choose Order of Business or Consent Calendar.');return false;}
+   const id=pr?r.id:$('#fNum',bg).value.trim(),title=$('#fTitle',bg).value.trim()||'(untitled)',rec=pr?r.rec:$('#fRec',bg).value;
    if(!id){toast('Enter a number.');return false;}
    if(L.resolutions.some(y=>y.id===id&&y!==r)){toast('That number is already used.');return false;}
-   mgSel=id;
    if(nw){
-    const cons=$('#fSec',bg).value==='c',n={id:id,kind:kind,title:title,rec:rec,docs:[],consent:cons};
-    mact(()=>{L.resolutions.push(n);if(!cons)moveToAgenda(n);});
-   }else mact(()=>{if(r.id!==id)renumber(r,id);r.kind=kind;r.title=title;if(r.rec!==rec){r.rec=rec;reinitItem(r);}});
+    const n={id:id,kind:kind,title:title,rec:rec,docs:[],consent:sec==='c'};
+    mact(()=>{placeItem(n);});
+    toast('Added '+id+' to the '+(n.consent?'Consent Calendar.':'Order of Business.'));
+   }else{
+    mgSel=id;
+    mact(()=>{if(r.id!==id)renumber(r,id);r.kind=kind;r.title=title;if(r.rec!==rec){r.rec=rec;reinitItem(r);}});
+   }
   }}]);
+ segWire(bg);
 }
 function mgPaste(){
- const bg=modal('Paste a list of items',`<label>One item per line, like: 211 - Expanding Recognition of Indigenous Americans. Start a line with "Report" for reports.</label>
+ const bg=modal('Paste a list of items',`<label>One item per line, like: 211 - Expanding Recognition of Indigenous Americans. A number with letters (GC-A) is treated as a report. Start a line with "Resolution" to override.</label>
   <textarea class="ta" id="pList"></textarea>
   <label>RefCom recommendation for all (change individually afterward)</label><select id="pRec">${recOpts('adopt')}</select>
-  <label>Add to</label><select id="pSec"><option value="a">Order of Business</option><option value="c">Consent Calendar</option></select>`,
+  <label>Add to</label>${seg('pSec',[['a','Order of Business'],['c','Consent Calendar']],null)}`,
   [{text:'Cancel',cls:'ghost'},{text:'Add items',fn:bg=>{
-   const rows=parseList($('#pList',bg).value),rec=$('#pRec',bg).value,cons=$('#pSec',bg).value==='c';
+   const sec=segVal(bg,'pSec');
+   if(!sec){toast('Choose Order of Business or Consent Calendar.');return false;}
+   const rows=parseList($('#pList',bg).value),rec=$('#pRec',bg).value,cons=sec==='c';
    const fresh=rows.filter(x=>!L.resolutions.some(y=>y.id===x.id));
    if(!fresh.length){toast(rows.length?'Those numbers already exist.':'No items found. Use lines like: 211 - Title');return false;}
-   mgSel=fresh[0].id;
-   mact(()=>{fresh.forEach(x=>{const n={id:x.id,kind:x.kind,title:x.title,rec:rec,docs:[],consent:cons};L.resolutions.push(n);if(!cons)moveToAgenda(n);});});
+   mact(()=>{fresh.forEach(x=>{placeItem({id:x.id,kind:x.kind,title:x.title,rec:rec,docs:[],consent:cons});});});
    toast('Added '+fresh.length+' item(s)'+(fresh.length<rows.length?'; '+(rows.length-fresh.length)+' skipped (number already used).':'.'));
   }}]);
- $('#pList',bg).focus();
+ segWire(bg);$('#pList',bg).focus();
 }
 function mgMove(r){
  if(!r)return;
- if(r.consent){mact(()=>{moveToAgenda(r);});return;}
+ if(r.consent){mact(()=>{r.consent=false;placeItem(r);});return;}
  if(hasProgress(r)){toast('This item already has votes or a status, so it cannot move to the Consent Calendar.');return;}
  mact(()=>{
   if(S.resId===r.id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
-  r.consent=true;delete r.prog;
-  L.resolutions=L.resolutions.filter(x=>x!==r);L.resolutions.push(r);
+  r.consent=true;delete r.prog;placeItem(r);
  });
 }
 function mgDelete(r){
@@ -1443,11 +1465,25 @@ function mgDelete(r){
    });
   }}]);
 }
-function mgReorder(){
- const ids=[...$('#mgAgenda').children,...$('#mgCons').children].map(x=>x.dataset.id);
- const m=new Map(L.resolutions.map(r=>[r.id,r])),nl=ids.map(id=>m.get(id)).filter(Boolean);
- if(nl.length!==L.resolutions.length||nl.every((r,i)=>r===L.resolutions[i]))return;
- mact(()=>{L.resolutions=nl;});
+function mgSort(){
+ modal('Sort by number','<p class="mq">Sort both lists by number?</p><div class="mi">Resolutions come first in numeric order, then reports alphabetically (GC-A, GC-B, ...). This replaces any custom order you made by dragging. Avoid doing this during the meeting.</div>',
+  [{text:'Cancel',cls:'ghost'},{text:'Sort',fn:()=>{mact(()=>{L.resolutions=agendaList().sort(itemCmp).concat(L.resolutions.filter(r=>r.consent).sort(itemCmp));});}}]);
+}
+function mgApply(){
+ const ids=s=>[...$(s).children].map(x=>x.dataset.id);
+ const m=new Map(L.resolutions.map(r=>[r.id,r]));
+ const A=ids('#gAgenda').map(i=>m.get(i)).filter(Boolean),C=ids('#gCons').map(i=>m.get(i)).filter(Boolean);
+ if(A.length+C.length!==L.resolutions.length){renderMgr();return;}
+ const same=A.every(r=>!r.consent)&&C.every(r=>r.consent)&&A.concat(C).every((r,i)=>r===L.resolutions[i]);
+ if(same){renderMgr();return;}
+ if(C.some(r=>!r.consent&&hasProgress(r))){toast('An item with votes or a status cannot move to the Consent Calendar.');renderMgr();return;}
+ mact(()=>{
+  C.forEach(r=>{if(!r.consent){
+   if(S.resId===r.id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
+   r.consent=true;delete r.prog;}});
+  A.forEach(r=>{r.consent=false;});
+  L.resolutions=A.concat(C);
+ });
 }
 function mgClick(e){
  const b=e.target.closest('[data-m]');
@@ -1460,21 +1496,29 @@ function mgClick(e){
   else if(a==='edit')mgItemForm(mgCur());
   else if(a==='move')mgMove(mgCur());
   else if(a==='del')mgDelete(mgCur());
+  else if(a==='home'){mgSel=null;renderMgr();}
+  else if(a==='sort')mgSort();
+  else if(a==='clearf'){mgF.q='';mgF.rec='';mgF.miss=false;$('#mgQ').value='';$('#mgRec').value='';$('#mgMiss').checked=false;renderMgr();}
   return;
  }
+ if(Date.now()-mgNoClick<400)return;
  const s=e.target.closest('[data-sel]');if(s){mgSel=s.dataset.sel;renderMgr();}
 }
 function mgDown(e){
- const grip=e.target.closest('.ob-grip'),side=$('#mgl');
- if(!grip||!side||!side.contains(grip))return;
- const row=grip.closest('.ob-row'),list=row.parentNode;
+ const grip=e.target.closest('.ob-grip'),box=$('#mgr');
+ if(!grip||!box||!box.contains(grip)||grip.dataset.off)return;
+ const row=grip.closest('.ob-row'),lists=[$('#gAgenda'),$('#gCons')];
+ if(!row||!lists[0]||!lists[1])return;
  e.preventDefault();row.classList.add('dragging');
  const mv=ev=>{
+  const l=lists.find(x=>{const b=x.getBoundingClientRect();return ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top-10&&ev.clientY<=b.bottom+10;});
+  if(!l)return;
   let before=null;
-  for(const r of list.children){if(r===row)continue;const b=r.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){before=r;break;}}
-  if(before!==row.nextSibling)list.insertBefore(row,before);
+  for(const r of l.children){if(r===row)continue;const b=r.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){before=r;break;}}
+  if(before){if(before!==row.nextSibling||row.parentNode!==l)l.insertBefore(row,before);}
+  else if(row.parentNode!==l||row.nextSibling)l.appendChild(row);
  };
- const up=()=>{row.classList.remove('dragging');document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);mgReorder();};
+ const up=()=>{row.classList.remove('dragging');document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);mgNoClick=Date.now();mgApply();};
  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
 }
 function buildManager(){
@@ -1482,33 +1526,56 @@ function buildManager(){
  $('#app').innerHTML=`<div class="lg"><header class="top"><div class="brand">AMA-MSS <b>Document Manager</b></div><div class="itemhd"></div><span class="chip" id="chip"></span>
   <button class="tbtn" data-m="menu">${ic('list')}<span class="lb">Main menu</span></button>
   <button class="tbtn" data-m="signout">${ic('out')}<span class="lb">Sign out</span></button></header>
-  <div class="mgbody"><div class="mgl" id="mgl"></div><div class="mgr" id="mgr"></div></div></div>`;
+  <div class="mgbody"><div class="mgl" id="mgl"></div><div class="mgr" id="mgr">
+   <div class="mgf" id="mgfbar"><input type="text" id="mgQ" placeholder="Search by number or title"><select id="mgRec"><option value="">All recommendations</option>${Object.keys(RECS).map(k=>`<option value="${k}">${RECS[k]}</option>`).join('')}</select>
+    <label><input type="checkbox" id="mgMiss"> Missing documents only</label><button class="btn ghost sm" data-m="clearf">Clear filters</button><button class="btn ghost sm" data-m="sort">Sort both lists by number</button></div>
+   <div id="mgview"></div></div></div></div>`;
+ $('#mgQ').oninput=e=>{mgF.q=e.target.value;renderMgr();};
+ $('#mgRec').onchange=e=>{mgF.rec=e.target.value;renderMgr();};
+ $('#mgMiss').onchange=e=>{mgF.miss=e.target.checked;renderMgr();};
  $('#app').addEventListener('click',mgClick);
  $('#app').addEventListener('pointerdown',mgDown);
 }
+const filtered=()=>!!(mgF.q.trim()||mgF.rec||mgF.miss);
+function passF(x){
+ const q=mgF.q.trim().toLowerCase();
+ if(q&&!(x.id.toLowerCase().includes(q)||x.title.toLowerCase().includes(q)))return false;
+ if(mgF.rec&&x.rec!==mgF.rec)return false;
+ if(mgF.miss&&!checks(x).some(c=>!c.ok))return false;
+ return true;
+}
+function gRow(x,drag){
+ const w=checks(x).some(c=>!c.ok);
+ return `<div class="ob-row" data-id="${esc(x.id)}"><div class="ob-i mgrow" data-sel="${esc(x.id)}"><span class="ob-grip"${drag?'':' data-off="1" style="opacity:.25;cursor:not-allowed"'} title="${drag?'Drag to reorder or move to the other list':'Clear the filters to drag'}">${ic('grip')}</span><span class="ob-n">${esc(x.id)}</span><span class="ob-t">${esc(x.title)}</span>${w?'<span class="wdot" title="Something is missing"></span>':''}<span class="tag">${esc(RECS[x.rec]||'')}</span></div></div>`;
+}
+function globalHTML(ag,cs){
+ const f=filtered(),a=ag.filter(passF),c=cs.filter(passF);
+ const col=(title,id,all,shown)=>`<div class="gcol"><div class="mgh" style="margin-top:0">${title}<small>${f?shown.length+' of '+all.length:all.length} item(s)</small></div><div class="ghead"><span>Number</span><span>Title</span><span>RefCom</span></div><div class="gl" id="${id}">${shown.map(x=>gRow(x,!f)).join('')}</div></div>`;
+ return `<div class="gcols">${col('Order of Business','gAgenda',ag,a)}${col('Consent Calendar','gCons',cs,c)}</div>`
+  +(f?'<div class="hint">Dragging is off while a filter is on. Clear the filters to reorder.</div>':'<div class="hint">Drag the handle on a row to reorder it or to move it between the two lists. Click a row to open it.</div>');
+}
 function renderMgr(){
- const l=$('#mgl'),r=$('#mgr');if(!l||!r)return;
- let cur=mgCur();
- if(!cur){cur=L.resolutions.find(x=>!x.consent)||L.resolutions[0]||null;mgSel=cur?cur.id:null;}
- const row=x=>`<div class="ob-row" data-id="${esc(x.id)}"><div class="ob-i mgrow${x.id===mgSel?' sel':''}" data-sel="${esc(x.id)}"><span class="ob-grip" title="Drag to reorder">${ic('grip')}</span><span class="ob-n">${esc(x.id)}</span><span class="ob-t"><b>${x.kind==='report'?'Report':'Resolution'}</b> \u2013 ${esc(x.title)}</span>${checks(x).some(c=>!c.ok)?'<span class="wdot" title="Something is missing"></span>':''}<span class="tag">${esc(RECS[x.rec]||'')}</span></div></div>`;
- const ag=agendaList(),cs=L.resolutions.filter(x=>x.consent);
- l.innerHTML=`<div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="paste">Paste a list</button></div>
-  <div class="mgh">Order of Business<small>${ag.length} item(s)</small></div><div id="mgAgenda">${ag.map(row).join('')}</div>${ag.length?'':'<div class="hint">No items yet.</div>'}
-  <div class="mgh">Consent Calendar<small>${cs.length} item(s)</small></div><div id="mgCons">${cs.map(row).join('')}</div>${cs.length?'':'<div class="hint">Nothing on the consent calendar.</div>'}`;
- if(!cur){r.innerHTML='<div class="mgcard"><div class="mgt">No item selected</div><div class="mgs">Add an item or paste a list to begin.</div></div>';renderChip();return;}
+ const l=$('#mgl'),v=$('#mgview');if(!l||!v)return;
+ const cur=mgCur();if(!cur)mgSel=null;
+ const ag=agendaList(),cs=L.resolutions.filter(x=>x.consent),sl=a=>a.slice().sort(itemCmp);
+ const lrow=x=>`<div class="ob-row"><div class="ob-i mgrow${x.id===mgSel?' sel':''}" data-sel="${esc(x.id)}"><span class="ob-n">${esc(x.id)}</span><span class="ob-t">${esc(x.title)}</span>${checks(x).some(c=>!c.ok)?'<span class="wdot" title="Something is missing"></span>':''}<span class="tag">${esc(RECS[x.rec]||'')}</span></div></div>`;
+ l.innerHTML=`<div class="mgstick"><div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="paste">Paste a list</button></div><div class="row"><button class="btn ghost sm" data-m="home">Overview of all items</button></div></div>
+  <div class="mgh" style="margin-top:6px">Order of Business<small>${ag.length} item(s)</small></div>${sl(ag).map(lrow).join('')}${ag.length?'':'<div class="hint">No items yet.</div>'}
+  <div class="mgh">Consent Calendar<small>${cs.length} item(s)</small></div>${sl(cs).map(lrow).join('')}${cs.length?'':'<div class="hint">Nothing on the consent calendar.</div>'}`;
+ $('#mgfbar').style.display=cur?'none':'flex';
+ if(!cur){v.innerHTML=globalHTML(ag,cs);renderChip();return;}
  const ck=checks(cur),pct=Math.min(100,Math.round(JSON.stringify(cur).length/9500));
  const docs=orderedDocs(cur).map(d=>{
   const w=d.html.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
   return `<div class="mdoc"><span class="l">${esc(d.label)}</span><span class="tag">${TL[d.type]||''}</span><small>${w} words \u00b7 ${Math.max(1,Math.round(d.html.length/1024))} KB</small></div>`;
  }).join('')||'<div class="hint" style="margin-top:0">No documents yet.</div>';
- r.innerHTML=`<div class="mgcard"><div class="mgt">${esc(resName(cur))}</div><div class="mgs">${esc(cur.title)}</div>
+ v.innerHTML=`<div class="mgcard"><div class="mgt">${esc(resName(cur))}</div><div class="mgs">${esc(cur.title)}</div>
   <div class="kv"><b>RefCom recommendation</b><span>${esc(RECS[cur.rec]||cur.rec)}</span><b>Section</b><span>${cur.consent?'Consent Calendar':'Order of Business'}</span><b>Documents</b><span>${cur.docs.length}</span><b>Status</b><span>${esc(statusOf(cur)||'Not yet taken up')}</span></div>
-  <div class="row"><button class="btn ghost sm" data-m="edit">Edit details</button><button class="btn ghost sm" data-m="move">${cur.consent?'Move to Order of Business':'Move to Consent Calendar'}</button><button class="btn ghost sm" data-m="del" style="color:var(--bad)">Delete item</button></div></div>
+  <div class="row"><button class="btn ghost sm" data-m="home">Back to overview</button><button class="btn ghost sm" data-m="edit">Edit details</button><button class="btn ghost sm" data-m="move">${cur.consent?'Move to Order of Business':'Move to Consent Calendar'}</button><button class="btn ghost sm" data-m="del" style="color:var(--bad)">Delete item</button></div></div>
   <div class="mgcard"><h4>Checklist</h4>${ck.map(c=>`<div class="ck ${c.ok?'ok':'warn'}"><i>${c.ok?'OK':'NEEDED'}</i><span>${esc(c.msg)}</span></div>`).join('')}</div>
-  <div class="mgcard"><h4>Documents</h4>${docs}<div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
+  <div class="mgcard"><h4>Documents</h4>${docs}<div class="hint">Uploading and editing documents here is coming in the next batch. For now, upload from the Logistics screen.</div><div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
  renderChip();
 }
-
 /* ---------- render ---------- */
 function renderAll(){
  if(!built||!S)return;
