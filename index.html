@@ -202,7 +202,341 @@ button.ob-i:hover{background:var(--pl)} .ob-i.on{border:2px solid var(--p);backg
 .mdoc{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;font-size:14px}
 .mdoc .l{flex:1} .mdoc small{color:var(--mut)}
 textarea.ta{width:100%;min-height:200px;padding:9px;border:1px solid var(--pm);border-radius:9px;font:inherit}
-.seg{display:flex;gap:6px}.seg button{flex:1;padding:9px;border:1px solid var(--pm);background:#fff;color:var(--p);border-radius:9px;font-weight:700}.seg button:hover{background:var(--pl)}.seg button.on{background:var(--p);color:#fff;border-color:var(--p)} .mgstick{position:sticky;top:0;z-index:3;background:#ece8f2;padding-bottom:6px} .mgl .ob-i,.gl .ob-i{padding:8px 12px;gap:10px}.mgl .ob-row,.gl .ob-row{margin-bottom:5px} .mgrow .ob-n{min-width:64px;font-size:17px}.mgl .ob-t,.gl .ob-t{font-size:13.5px} .mgf{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px} .mgf input[type=text]{flex:1;min-width:200px;padding:9px;border:1px solid var(--pm);border-radius:9px} .mgf select{padding:9px;border:1px solid var(--pm);border-radius:9px;background:#fff} .mgf label{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut);margin:0} .gcols{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} .gl{min-height:70px;max-height:calc(100vh - 300px);overflow-y:auto;scrollbar-width:thin;border-radius:10px;padding:2px} .gl:empty::before{content:"Drop items here";display:block;text-align:center;color:var(--mut);font-size:13px;padding:22px;border:2px dashed var(--pm);border-radius:10px} .ghead{display:flex;gap:10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding:0 12px 6px 46px} .ghead span:first-child{min-width:64px}.ghead span:nth-child(2){flex:1} </style></head><body>
+/* round 3 */
+.brandbtn{
+  background:none;
+  border:0;
+  color:#fff;
+  font:inherit;
+  font-size:17px;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  padding:6px 10px;
+  margin:0 4px 0 -6px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.brandbtn:hover{background:rgba(255,255,255,.16)}
+.doc{cursor:pointer}
+.dedit{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  margin-left:8px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--p);
+  padding:0;
+}
+.dedit:hover{background:var(--pm)}
+.dedit svg{width:15px;height:15px}
+.doc.sel .dedit{color:#fff}
+.doc.sel .dedit:hover{background:rgba(255,255,255,.25)}
+
+/* main menu */
+.land.menu{
+  width:min(900px,94vw);
+  padding:52px 52px 26px;
+}
+.land.menu .mtitle{
+  color:var(--p);
+  font-weight:800;
+  font-size:46px;
+  letter-spacing:.04em;
+  line-height:1.1;
+}
+.land.menu .msub{
+  color:var(--mut);
+  margin:12px 0 38px;
+  font-size:16px;
+}
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.tile{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  padding:30px 18px 26px;
+  background:#fff;
+  border:1px solid var(--pm);
+  border-radius:16px;
+  color:var(--pd);
+  transition:.15s;
+  text-align:center;
+}
+.tile:hover{
+  background:var(--pl);
+  border-color:var(--p);
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(52,18,79,.14);
+}
+.tile .ti{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:var(--pl);
+  color:var(--p);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.15s;
+}
+.tile:hover .ti{
+  background:var(--p);
+  color:#fff;
+}
+.tile .ti svg{width:28px;height:28px}
+.tile b{font-size:19px}
+.tile .td{
+  display:block;
+  font-size:13px;
+  color:var(--mut);
+  line-height:1.35;
+}
+.land.menu .linkbtn{
+  margin-top:26px;
+  font-size:14px;
+}
+.land.menu .mcredit{
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  color:var(--mut);
+  font-size:13px;
+  letter-spacing:.03em;
+}
+@media (max-width:760px){
+  .tiles{grid-template-columns:1fr}
+  .land.menu{padding:36px 24px 22px}
+  .land.menu .mtitle{font-size:34px}
+}
+
+/* manager layout */
+.mgl{width:clamp(380px,28vw,520px)}
+.mgr{
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+#mgview{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+#mgview.det{
+  display:block;
+  overflow-y:auto;
+  padding-right:4px;
+}
+#mgQ{
+  flex:0 1 260px;
+  min-width:150px;
+}
+.gcols{
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:minmax(0,1fr);
+  gap:16px;
+  align-items:stretch;
+}
+.gcol{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  background:#f7f5fa;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 12px 0;
+}
+.gcol.drop{
+  outline:2px dashed var(--p);
+  outline-offset:-3px;
+}
+.gtitle{
+  text-align:center;
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--pd);
+  margin-bottom:12px;
+}
+.gtitle small{
+  display:block;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--mut);
+  margin-top:3px;
+}
+.glw{
+  position:relative;
+  flex:1;
+  min-height:0;
+}
+.glw::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:8px;
+  bottom:0;
+  height:34px;
+  background:linear-gradient(to bottom,rgba(247,245,250,0),rgba(247,245,250,.97));
+  pointer-events:none;
+}
+.gl{
+  height:100%;
+  max-height:none;
+  overflow-y:auto;
+  padding:2px 8px 34px 0;
+  scrollbar-width:thin;
+  scrollbar-color:#b9a6d3 transparent;
+}
+.ghead{
+  padding:0 13px 6px 47px;
+  align-items:center;
+}
+.ghead.nogrip{padding-left:13px}
+.ghead span{
+  font-size:10px;
+  letter-spacing:.06em;
+}
+.ghead .h-n{
+  width:64px;
+  min-width:64px;
+}
+.ghead .h-t{flex:1}
+.ghead .h-d{
+  width:72px;
+  text-align:center;
+}
+.ghead .h-r{
+  width:118px;
+  text-align:center;
+}
+.mdc{
+  width:72px;
+  flex:none;
+  display:flex;
+  justify-content:center;
+}
+.mrc{
+  width:118px;
+  flex:none;
+  display:flex;
+  justify-content:center;
+}
+
+/* recommendation tags */
+.rtag{
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  line-height:1;
+  padding:5px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+  border:1px solid transparent;
+}
+.r-adopt{background:#dff3e6;color:#17613a;border-color:#bfe3cc}
+.r-notadopt{background:#fbe1de;color:#a22b1a;border-color:#f1c3be}
+.r-lieu{background:#fcefc7;color:#7a5a00;border-color:#f0dc9b}
+.r-amended{background:#e9dcf7;color:#55218a;border-color:#d4bdee}
+.r-file{background:#e9e9ee;color:#55555f;border-color:#d5d5dd}
+.r-refer{background:#dcecfa;color:#1c5a8f;border-color:#bcd7ef}
+.r-none{background:#fff;color:#6f6880;border:1px dashed #c9bfd8}
+
+/* sort menu */
+.sortw{position:relative}
+.smenu{
+  display:none;
+  position:absolute;
+  top:calc(100% + 6px);
+  left:0;
+  min-width:250px;
+  background:#fff;
+  border:1px solid var(--pm);
+  border-radius:12px;
+  box-shadow:0 12px 32px rgba(52,18,79,.22);
+  padding:6px;
+  z-index:20;
+}
+.smenu button{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:left;
+  background:none;
+  border:0;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:14px;
+  color:var(--ink);
+}
+.smenu button:hover{background:var(--pl)}
+.smenu button.on{
+  font-weight:700;
+  color:var(--p);
+}
+.smenu button.on::after{content:"\2713"}
+
+/* excel import preview */
+.xlw{
+  max-height:340px;
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin-top:10px;
+}
+table.xl{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+.xl th{
+  position:sticky;
+  top:0;
+  background:var(--pl);
+  color:var(--pd);
+  text-align:left;
+  padding:8px 10px;
+  font-size:11px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.xl td{
+  padding:7px 10px;
+  border-top:1px solid var(--line);
+  vertical-align:middle;
+}
+.xl tr.skip td{
+  color:var(--mut);
+  background:#faf8fd;
+}
+.xl select{
+  padding:5px;
+  border:1px solid var(--pm);
+  border-radius:6px;
+  font-size:12px;
+}
+.xl .bad{
+  color:var(--bad);
+  font-weight:700;
+}
+</style></head><body>
 <div id="app"><div class="loading">Loading…</div></div><div id="toast"></div>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -245,7 +579,7 @@ const IC={
  card:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18"/>',
  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/>',
  up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
- top:'<path d="M5 4h14M12 20V9M6 14l6-6 6 6"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ top:'<path d="M5 4h14M12 20V9M6 14l6-6 6 6"/>',home:'<path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
  grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.6"/>'
 };
 const ic=n=>'<svg class="i" viewBox="0 0 24 24">'+IC[n]+'</svg>';
@@ -277,6 +611,17 @@ function showLogin(err){
 }
 async function doSignOut(){try{await signOut(auth);}catch(e){}location.hash='';location.reload();}
 function showChooser(){
+ $('#app').innerHTML=`<div class="landwrap"><div class="land menu"><div class="mtitle">AMA-MSS Assembly</div><div class="msub">Signed in as ${esc(me.email)}</div>
+  <div class="tiles">
+   <button class="tile" id="g1"><span class="ti">${ic('sliders')}</span><b>Control Panel</b><span class="td">Run the meeting: motions, votes, and the timer</span></button>
+   <button class="tile" id="g4"><span class="ti">${ic('doc')}</span><b>Document Manager</b><span class="td">Prepare items and documents ahead of time</span></button>
+   <button class="tile" id="g2"><span class="ti">${ic('screen')}</span><b>Live Viewer</b><span class="td">The public screen for the room</span></button>
+  </div>
+  <button class="linkbtn" id="g3">Sign out</button>
+  <div class="mcredit">Created by Andy Bell, MSS Speaker, 2025-2026</div></div></div>`;
+ $('#g1').onclick=()=>go('logistics');$('#g2').onclick=()=>go('public');$('#g4').onclick=()=>go('manager');$('#g3').onclick=doSignOut;
+}
+function showChooserOld(){
  $('#app').innerHTML=`<div class="landwrap"><div class="land"><div class="mark">AMA-MSS</div><h1>Logistics</h1><p>Signed in as ${esc(me.email)}</p>
   <button class="btn" id="g1">Logistics control screen</button><button class="btn ghost" id="g4">Document manager</button><button class="btn ghost" id="g2">Public display screen</button>
   <button class="linkbtn" id="g3">Sign out</button></div>${CREDIT}</div>`;
@@ -982,7 +1327,7 @@ function buildApp(){
 }
 function buildLogistics(){
  $('#app').innerHTML=`<div class="lg">
- <header class="top"><div class="brand">AMA-MSS <b>Logistics</b></div>
+ <header class="top"><button class="brand brandbtn" data-act="menu" title="Main menu">AMA-MSS <b>Assembly</b></button>
   <button class="tbtn lgbtn" data-act="order">${ic('list')} Order of Business</button>
   <div class="itemhd" id="itemhd"></div>
   <span class="chip" id="chip"></span>
@@ -990,6 +1335,8 @@ function buildLogistics(){
   <button class="tbtn" id="bRedo" data-act="redo" title="Redo">${ic('redo')}<span class="lb">Redo</span></button>
   <button class="tbtn" data-act="log" title="Meeting log">${ic('doc')}<span class="lb">Log</span></button>
   <button class="tbtn pub" data-act="openPublic" title="Open public screen">${ic('screen')}<span class="lb2">Open public screen</span></button>
+  <button class="tbtn" data-act="menu" title="Main menu">${ic('home')}<span class="lb">Main menu</span></button>
+  <button class="tbtn" data-act="menu" title="Main menu">${ic('home')}<span class="lb">Main menu</span></button>
   <button class="tbtn" data-act="signout" title="Sign out">${ic('out')}<span class="lb">Sign out</span></button></header>
  <div class="body"><aside class="side" id="side" style="width:${UI.sw||390}px">
   ${sec('now','Now Displaying','<div id="nowlabel"></div>')}
@@ -1102,7 +1449,7 @@ function renderLeft(){
  const res=curRes(),top=topM();
  $('#nowlabel').innerHTML=`<div class="nd-r">${esc(resName(res))}</div><div class="nd-t">${esc(res.title)}</div>`;
  const docs=orderedDocs(res);
- $('#doclist').innerHTML=docs.length?docs.map(d=>`<button class="doc${d.id===S.docId?' sel':''}" data-act="doc" data-id="${d.id}"><span>${esc(d.label)}</span><span class="dr">${tagFor(d)}${d.id===S.docId?'<span class="onair" title="On the public screen">'+ic('screen')+'</span>':''}</span></button>`).join(''):'<div class="hint">No documents yet. Upload .docx files for this item.</div>';
+ $('#doclist').innerHTML=docs.length?docs.map(d=>`<div class="doc${d.id===S.docId?' sel':''}" role="button" tabindex="0" data-act="doc" data-id="${d.id}"><span>${esc(d.label)}</span><span class="dr">${tagFor(d)}<button class="dedit" data-act="editDoc" data-id="${d.id}" title="Edit document">${ic('pen')}</button>${d.id===S.docId?'<span class="onair" title="On the public screen">'+ic('screen')+'</span>':''}</span></div>`).join(''):'<div class="hint">No documents yet. Upload .docx files for this item.</div>';
  $('#finrow').style.display=res.final?'':'none';
  if(top){const m=mo(top);$('#floor').innerHTML=`<div class="floor"><div class="fl2">Current Motion</div><div class="fn">${esc(m.name)}</div>${top.detail?`<div class="fd">${esc(top.detail)}</div>`:''}</div>`;}
  else $('#floor').innerHTML=`<div class="floor none"><div class="fl2">Current Motion</div><div class="fn">${esc(S.status||'No motion on the floor')}</div></div>`;
@@ -1324,11 +1671,14 @@ const H={
 };
 /* ---------- consent calendar + document manager ---------- */
 let mgSel=null,mgNoClick=0;
-const mgF={q:'',rec:'',miss:false};
+const mgF={q:'',miss:false,sort:'numA'};
+const SORTS=[['numA','Number (low to high)'],['numD','Number (high to low)'],['rec','Recommendation (A to Z)'],['title','Title (A to Z)'],['inc','Incomplete first'],['ord','Official order of business']];
 const agendaList=()=>L.resolutions.filter(r=>!r.consent);
 const hasProgress=r=>!!(r.working||r.final||S.log.some(l=>l.id===r.id)||(r.id===S.resId?S.status:(r.prog&&r.prog.status)));
 const natCmp=(a,b)=>String(a).localeCompare(String(b),undefined,{numeric:true,sensitivity:'base'});
 const itemCmp=(a,b)=>a.kind!==b.kind?(a.kind==='report'?1:-1):natCmp(a.id,b.id);
+const recTag=k=>'<span class="rtag r-'+k+'">'+esc(RECS[k]||'')+'</span>';
+const isInc=r=>checks(r).some(c=>!c.ok)?1:0;
 function moveToAgenda(r){
  r.consent=false;
  L.resolutions=L.resolutions.filter(x=>x!==r);
@@ -1347,13 +1697,51 @@ function drawCons(bg,reorder){
  const el=$('#obCons',bg);if(!el)return;
  const c=L.resolutions.filter(r=>r.consent);
  el.innerHTML=c.length?'<div class="cchd">Consent Calendar<small>Not debated unless extracted</small></div>'+c.map(r=>
-  `<div class="ob-row"><div class="ob-i ro"><span class="ob-n">${esc(r.id)}</span><span class="ob-t">${esc(r.title)}</span><span class="tag">${esc(RECS[r.rec]||'')}</span>${reorder?'':`<button class="btn ghost sm" data-ex="${esc(r.id)}">Extract</button>`}</div></div>`).join(''):'';
+  `<div class="ob-row"><div class="ob-i ro"><span class="ob-n">${esc(r.id)}</span><span class="ob-t">${esc(r.title)}</span>${recTag(r.rec)}${reorder?'':`<button class="btn ghost sm" data-ex="${esc(r.id)}" style="margin-left:8px">Extract</button>`}</div></div>`).join(''):'';
 }
 function extractItem(id,done){
  const r=L.resolutions.find(x=>x.id===id);if(!r)return;
  modal('Extract from Consent Calendar',`<p class="mq">Move <b>${esc(resName(r))}</b> to the Order of Business?</p><div class="mi">It is added at the end of the order of business. Use Change Order of Business to move it.</div>`,
   [{text:'Cancel',cls:'ghost'},{text:'Extract',fn:()=>{act(()=>{moveToAgenda(r);});if(done)done();}}]);
 }
+/* main menu + document edit/remove (Control Panel) */
+H.menu=function(){
+ modal('Return to the main menu?','<div class="mi">Everything is saved in the cloud. Undo history on this laptop will be cleared.</div>',
+  [{text:'Stay',cls:'ghost'},{text:'Main menu',fn:()=>{flushEdit();syncOut();setTimeout(()=>{location.hash='';location.reload();},350);}}]);
+};
+const DOC_TYPES=[['a1','1st-order amendment'],['a2','2nd-order amendment'],['refcom','RefCom recommendation'],['orig','Original language'],['sub','Substitute (adopt in lieu)'],['other','Other']];
+H.editDoc=function(b){
+ const res=curRes(),d=res&&res.docs.find(x=>x.id===b.dataset.id);if(!d)return;
+ const fixed=d.type==='working'||d.type==='final';
+ modal('Edit document',
+  `<label>Label</label><input type="text" id="edLabel" value="${esc(d.label)}">`
+  +(fixed?'<div class="mi">This document is generated by the app, so only its label can be changed.</div>'
+   :`<label>Type</label><select id="edType">${DOC_TYPES.map(t=>`<option value="${t[0]}"${t[0]===d.type?' selected':''}>${t[1]}</option>`).join('')}</select>`),
+  [{text:'Remove document',cls:'bad',fn:()=>{setTimeout(()=>H.removeDoc(d.id),0);}},{text:'Cancel',cls:'ghost'},{text:'Save',fn:bg=>{
+   const label=$('#edLabel',bg).value.trim();
+   if(!label){toast('Enter a label.');return false;}
+   const tp=fixed?d.type:$('#edType',bg).value;
+   act(()=>{
+    d.label=label;
+    if(tp!==d.type){d.type=tp;if(tp==='refcom')S.stack.forEach(m=>{if((m.type==='amend1'||m.type==='lieu')&&!m.docId)m.docId=d.id;});}
+   });
+  }}]);
+};
+H.removeDoc=function(id){
+ const res=curRes(),d=res&&res.docs.find(x=>x.id===id);if(!d)return;
+ const used=S.stack.some(m=>m.docId===id),on=S.docId===id;
+ modal('Remove document',`<p class="mq">Remove <b>${esc(d.label)}</b> from ${esc(resName(res))}?</p>
+  <div class="mi">${on?'It is on the public screen now, so the screen will switch to another document. ':''}${used?'A motion refers to it, and that link will be cleared. ':''}This deletes the text of this document. Undo works right afterward, but keep your original .docx file as a backup.</div>`,
+  [{text:'Keep document',cls:'ghost'},{text:'Remove document',cls:'bad',fn:()=>{
+   act(()=>{
+    res.docs=res.docs.filter(x=>x.id!==id);
+    if(d.type==='working')res.working=false;
+    if(d.type==='final')res.final=false;
+    S.stack.forEach(m=>{if(m.docId===id)m.docId=undefined;});
+    if(S.docId===id){S.docId=defaultDocId(res);S.scroll=0;}
+   });
+  }}]);
+};
 /* manager helpers */
 function mact(fn){fn();ensureCurrent();queueOut(250);renderAll();}
 const mgCur=()=>L.resolutions.find(r=>r.id===mgSel);
@@ -1377,21 +1765,12 @@ function renumber(r,nid){
 function checks(r){
  const has=t=>r.docs.some(d=>d.type===t),o=[];
  const need=(ok,a,b)=>o.push({ok:ok,msg:ok?a:b});
+ if(r.rec==='file'){need(r.docs.length>0,'Report document is uploaded.','No document yet. Upload the report text.');return o;}
  if(!r.docs.length)o.push({ok:false,msg:'No documents yet.'});
  need(has('orig'),'Original Language is uploaded.','Original Language is missing. The FINAL document is built from it.');
  if(r.rec==='amended')need(has('refcom'),'RefCom document is uploaded.','RefCom document is missing. The opening motion (Amend) needs it.');
  if(r.rec==='lieu')need(has('refcom')||has('sub'),'Substitute text is uploaded.','Substitute text is missing. Upload it as "RefCom recommendation".');
  return o;
-}
-function parseList(t){
- const out=[],seen=new Set();
- t.split(/\r?\n/).forEach(line=>{
-  const m=line.trim().match(/^(?:(resolution|report)\s+)?([\w.\-]+?)\s*[-\u2013\u2014:.)]\s+(.+)$/i);
-  if(!m||seen.has(m[2]))return;
-  const px=(m[1]||'').toLowerCase(),kind=px?px:(/[a-z]/i.test(m[2])?'report':'resolution');
-  seen.add(m[2]);out.push({id:m[2],kind:kind,title:m[3].trim()});
- });
- return out;
 }
 function mgItemForm(r){
  const nw=!r,x=r||{kind:null,id:'',title:'',rec:'adopt'},pr=!nw&&hasProgress(r),live=!nw&&r.id===S.resId;
@@ -1399,22 +1778,22 @@ function mgItemForm(r){
   `<label>Type</label>${seg('fKind',[['resolution','Resolution'],['report','Report']],x.kind)}
   <label>Number</label><input type="text" id="fNum" value="${esc(x.id)}"${pr?' disabled':''} placeholder="e.g. 211, GC-A, or a late-item number">
   <label>Title</label><input type="text" id="fTitle" value="${esc(x.title)}">
-  <label>RefCom recommendation</label><select id="fRec"${pr?' disabled':''}>${recOpts(x.rec)}</select>
-  ${nw?'<label>Add to</label>'+seg('fSec',[['a','Order of Business'],['c','Consent Calendar']],null):''}
+  <label>Recommendation</label><select id="fRec"${pr?' disabled':''}>${recOpts(x.rec)}</select>
+  ${nw?'<label>Add to</label>'+seg('fSec',[['a','Extracted Items'],['c','Consent Calendar']],null):''}
   ${pr?'<div class="mi">This item has votes or a status, so its number and recommendation are locked.</div>':''}
   ${live?'<div class="mi">This is the active item on the public screen. Changes show there immediately.</div>':''}`,
   [{text:'Cancel',cls:'ghost'},{text:nw?'Add item':'Save',fn:bg=>{
    const kind=segVal(bg,'fKind');
    if(!kind){toast('Choose Resolution or Report.');return false;}
    const sec=nw?segVal(bg,'fSec'):null;
-   if(nw&&!sec){toast('Choose Order of Business or Consent Calendar.');return false;}
+   if(nw&&!sec){toast('Choose Extracted Items or Consent Calendar.');return false;}
    const id=pr?r.id:$('#fNum',bg).value.trim(),title=$('#fTitle',bg).value.trim()||'(untitled)',rec=pr?r.rec:$('#fRec',bg).value;
    if(!id){toast('Enter a number.');return false;}
    if(L.resolutions.some(y=>y.id===id&&y!==r)){toast('That number is already used.');return false;}
    if(nw){
     const n={id:id,kind:kind,title:title,rec:rec,docs:[],consent:sec==='c'};
     mact(()=>{placeItem(n);});
-    toast('Added '+id+' to the '+(n.consent?'Consent Calendar.':'Order of Business.'));
+    toast('Added '+id+' to '+(n.consent?'the Consent Calendar.':'Extracted Items.'));
    }else{
     mgSel=id;
     mact(()=>{if(r.id!==id)renumber(r,id);r.kind=kind;r.title=title;if(r.rec!==rec){r.rec=rec;reinitItem(r);}});
@@ -1422,30 +1801,111 @@ function mgItemForm(r){
   }}]);
  segWire(bg);
 }
-function mgPaste(){
- const bg=modal('Paste a list of items',`<label>One item per line, like: 211 - Expanding Recognition of Indigenous Americans. A number with letters (GC-A) is treated as a report. Start a line with "Resolution" to override.</label>
-  <textarea class="ta" id="pList"></textarea>
-  <label>RefCom recommendation for all (change individually afterward)</label><select id="pRec">${recOpts('adopt')}</select>
-  <label>Add to</label>${seg('pSec',[['a','Order of Business'],['c','Consent Calendar']],null)}`,
-  [{text:'Cancel',cls:'ghost'},{text:'Add items',fn:bg=>{
-   const sec=segVal(bg,'pSec');
-   if(!sec){toast('Choose Order of Business or Consent Calendar.');return false;}
-   const rows=parseList($('#pList',bg).value),rec=$('#pRec',bg).value,cons=sec==='c';
-   const fresh=rows.filter(x=>!L.resolutions.some(y=>y.id===x.id));
-   if(!fresh.length){toast(rows.length?'Those numbers already exist.':'No items found. Use lines like: 211 - Title');return false;}
-   mact(()=>{fresh.forEach(x=>{placeItem({id:x.id,kind:x.kind,title:x.title,rec:rec,docs:[],consent:cons});});});
-   toast('Added '+fresh.length+' item(s)'+(fresh.length<rows.length?'; '+(rows.length-fresh.length)+' skipped (number already used).':'.'));
-  }}]);
- segWire(bg);$('#pList',bg).focus();
-}
-function mgMove(r){
- if(!r)return;
- if(r.consent){mact(()=>{r.consent=false;placeItem(r);});return;}
- if(hasProgress(r)){toast('This item already has votes or a status, so it cannot move to the Consent Calendar.');return;}
- mact(()=>{
-  if(S.resId===r.id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
-  r.consent=true;delete r.prog;placeItem(r);
+/* Excel import */
+function colIdx(ref){const m=/^([A-Z]+)/i.exec(ref||'');if(!m)return 0;let n=0;for(const ch of m[1].toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1;}
+async function readXlsx(file){
+ const z=await JSZip.loadAsync(await file.arrayBuffer());
+ const dp=new DOMParser(),parse=s=>dp.parseFromString(s,'application/xml'),NS='*';
+ let ss=[];const sf=z.file('xl/sharedStrings.xml');
+ if(sf){const sx=parse(await sf.async('string'));ss=Array.from(sx.getElementsByTagNameNS(NS,'si')).map(si=>Array.from(si.getElementsByTagNameNS(NS,'t')).map(t=>t.textContent).join(''));}
+ const names=Object.keys(z.files).filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/)[0])-parseInt(b.match(/\d+/)[0]));
+ if(!names.length)throw new Error('sheet');
+ const sx=parse(await z.file(names[0]).async('string')),rows=[];
+ Array.from(sx.getElementsByTagNameNS(NS,'row')).forEach(r=>{
+  const cells=[];
+  Array.from(r.getElementsByTagNameNS(NS,'c')).forEach(c=>{
+   const t=c.getAttribute('t'),vEl=c.getElementsByTagNameNS(NS,'v')[0];let v='';
+   if(t==='s')v=vEl?(ss[parseInt(vEl.textContent,10)]||''):'';
+   else if(t==='inlineStr')v=Array.from(c.getElementsByTagNameNS(NS,'t')).map(x=>x.textContent).join('');
+   else v=vEl?vEl.textContent:'';
+   cells[colIdx(c.getAttribute('r'))]={v:String(v).trim(),num:!t||t==='n'};
+  });
+  rows.push(cells);
  });
+ return rows;
+}
+function recFromText(s){
+ const t=String(s||'').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+ if(!t)return '';
+ if(/^adopt as amended|^amended/.test(t))return 'amended';
+ if(/^adopt in lieu|^lieu|^substitute/.test(t))return 'lieu';
+ if(/^not adopt|^do not adopt/.test(t))return 'notadopt';
+ if(/^refer/.test(t))return 'refer';
+ if(/^file/.test(t))return 'file';
+ if(/^none|^late|^no recommendation/.test(t))return 'none';
+ if(t==='adopt')return 'adopt';
+ return null;
+}
+function xlsxItems(rows){
+ let hi=-1,col={};
+ for(let i=0;i<Math.min(rows.length,15)&&hi<0;i++){
+  const c={};
+  (rows[i]||[]).forEach((cell,j)=>{
+   if(!cell)return;const t=cell.v.toLowerCase();
+   if(/extracted/.test(t))c.ext=j;
+   else if(/^title/.test(t))c.title=j;
+   else if(/recommendation/.test(t))c.rec=j;
+   else if(/report\s*no|number|no\./.test(t))c.num=j;
+   else if(/resolution\s*or\s*report/.test(t))c.kind=j;
+  });
+  if(c.num!==undefined&&c.title!==undefined&&c.rec!==undefined){hi=i;col=c;}
+ }
+ if(hi<0)throw new Error('headers');
+ const out=[];
+ for(let i=hi+1;i<rows.length;i++){
+  const r=rows[i]||[],g=k=>(col[k]!==undefined&&r[col[k]])?r[col[k]]:{v:'',num:false};
+  const nc=g('num');let id=nc.v;const title=g('title').v;
+  if(!id&&!title)continue;
+  if(nc.num&&/^\d+$/.test(id)&&id.length<3)id=id.padStart(3,'0');
+  const kv=g('kind').v.toLowerCase();let note='';
+  let kind=/^report/.test(kv)?'report':/^resol/.test(kv)?'resolution':null;
+  if(!kind){kind=/[a-z]/i.test(id)?'report':'resolution';note='Type guessed from the number.';}
+  const rawRec=g('rec').v,rec=recFromText(rawRec);
+  if(rec===null)note='Recommendation "'+rawRec+'" not recognized.';
+  else if(rec==='')note='No recommendation given.';
+  if(!title)note=(note?note+' ':'')+'Title is blank.';
+  out.push({id:id,kind:kind,title:title,rec:rec,ext:/^(y|yes|true|x|1)/i.test(g('ext').v),note:note,skip:''});
+ }
+ return out;
+}
+function mgImport(){
+ let rows=[];
+ const bg=modal('Upload item list',
+  `<div class="mi">Fill in the template, then choose the completed file here. Each row becomes one item, and the Extracted column decides which list it joins. Numbers that already exist are skipped, never overwritten.<br><a href="Blank%20Logistics%20Import%20Template.xlsx" download>Download the blank template</a></div>
+   <label>Completed spreadsheet (.xlsx)</label><input type="file" id="xlIn" accept=".xlsx"><div id="xlOut"></div>`,
+  [{text:'Cancel',cls:'ghost'},{text:'Import items',fn:bg=>{
+   const ok=rows.filter(r=>!r.skip);
+   if(!ok.length){toast('Nothing to import.');return false;}
+   if(ok.some(r=>!r.rec)){toast('Choose a recommendation for the rows marked "Choose...", or fix the spreadsheet.');return false;}
+   mact(()=>{ok.forEach(r=>{placeItem({id:r.id,kind:r.kind,title:r.title||'(untitled)',rec:r.rec,docs:[],consent:!r.ext});});});
+   toast('Imported '+ok.length+' item(s).');
+  }}],{wide:true,noFocus:true});
+ const go=bg.querySelectorAll('.mf .btn')[1];go.disabled=true;
+ const draw=()=>{
+  const seen=new Set(L.resolutions.map(r=>r.id));
+  rows.forEach(r=>{r.skip='';if(!r.id)r.skip='No number';else if(seen.has(r.id))r.skip='Already exists';else seen.add(r.id);});
+  const n=rows.filter(r=>!r.skip).length,s=rows.length-n;
+  $('#xlOut',bg).innerHTML=rows.length?`<div class="hint">${n} new item(s) ready${s?', '+s+' skipped':''}. Check the table, then press Import items.</div><div class="xlw"><table class="xl"><thead><tr><th>No.</th><th>Title</th><th>Recommendation</th><th>Goes to</th><th>Status</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.skip?'skip':''}"><td><b>${esc(r.id||'?')}</b></td><td>${esc(r.title||'(blank)')}</td><td>${r.skip?esc(RECS[r.rec]||''):`<select data-i="${i}"><option value="">Choose...</option>${recOpts(r.rec||'')}</select>`}</td><td>${r.ext?'Extracted Items':'Consent Calendar'}</td><td>${r.skip?'<span class="bad">Skipped: '+esc(r.skip)+'</span>':(r.note?esc(r.note):'New')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="hint">No items found under the headings.</div>';
+  go.disabled=n===0;
+ };
+ bg.addEventListener('change',ev=>{const s=ev.target.closest('select[data-i]');if(s)rows[+s.dataset.i].rec=s.value;});
+ $('#xlIn',bg).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!window.JSZip){toast('Could not load the file reader. Check your internet connection.');return;}
+  try{rows=xlsxItems(await readXlsx(f));}
+  catch(err){rows=[];$('#xlOut',bg).innerHTML='';go.disabled=true;toast(err.message==='headers'?'Could not find the column headings. Use the blank template.':'Could not read that file. Is it an .xlsx made from the template?');return;}
+  draw();
+ };
+}
+function mgMoveTo(id,toCons){
+ const r=L.resolutions.find(x=>x.id===id);if(!r||!!r.consent===toCons)return;
+ if(toCons){
+  if(hasProgress(r)){toast('This item already has votes or a status, so it cannot move to the Consent Calendar.');return;}
+  mact(()=>{
+   if(S.resId===r.id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
+   r.consent=true;delete r.prog;placeItem(r);
+  });
+ }else mact(()=>{r.consent=false;placeItem(r);});
 }
 function mgDelete(r){
  if(!r)return;
@@ -1465,40 +1925,25 @@ function mgDelete(r){
    });
   }}]);
 }
-function mgSort(){
- modal('Sort by number','<p class="mq">Sort both lists by number?</p><div class="mi">Resolutions come first in numeric order, then reports alphabetically (GC-A, GC-B, ...). This replaces any custom order you made by dragging. Avoid doing this during the meeting.</div>',
-  [{text:'Cancel',cls:'ghost'},{text:'Sort',fn:()=>{mact(()=>{L.resolutions=agendaList().sort(itemCmp).concat(L.resolutions.filter(r=>r.consent).sort(itemCmp));});}}]);
-}
-function mgApply(){
- const ids=s=>[...$(s).children].map(x=>x.dataset.id);
- const m=new Map(L.resolutions.map(r=>[r.id,r]));
- const A=ids('#gAgenda').map(i=>m.get(i)).filter(Boolean),C=ids('#gCons').map(i=>m.get(i)).filter(Boolean);
- if(A.length+C.length!==L.resolutions.length){renderMgr();return;}
- const same=A.every(r=>!r.consent)&&C.every(r=>r.consent)&&A.concat(C).every((r,i)=>r===L.resolutions[i]);
- if(same){renderMgr();return;}
- if(C.some(r=>!r.consent&&hasProgress(r))){toast('An item with votes or a status cannot move to the Consent Calendar.');renderMgr();return;}
- mact(()=>{
-  C.forEach(r=>{if(!r.consent){
-   if(S.resId===r.id){S.resId=null;S.stack=[];S.docId=null;S.status='';S.voting=false;S.scroll=0;}
-   r.consent=true;delete r.prog;}});
-  A.forEach(r=>{r.consent=false;});
-  L.resolutions=A.concat(C);
- });
-}
 function mgClick(e){
+ const sm=$('#smenu');
+ if(sm&&!e.target.closest('.sortw'))sm.style.display='none';
+ const o=e.target.closest('[data-sort]');
+ if(o){mgF.sort=o.dataset.sort;if(sm)sm.style.display='none';renderMgr();return;}
  const b=e.target.closest('[data-m]');
  if(b){
   const a=b.dataset.m;
   if(a==='menu'){location.hash='';location.reload();}
   else if(a==='signout')doSignOut();
   else if(a==='add')mgItemForm(null);
-  else if(a==='paste')mgPaste();
+  else if(a==='import')mgImport();
   else if(a==='edit')mgItemForm(mgCur());
-  else if(a==='move')mgMove(mgCur());
+  else if(a==='move'){const r=mgCur();if(r)mgMoveTo(r.id,!r.consent);}
   else if(a==='del')mgDelete(mgCur());
   else if(a==='home'){mgSel=null;renderMgr();}
-  else if(a==='sort')mgSort();
-  else if(a==='clearf'){mgF.q='';mgF.rec='';mgF.miss=false;$('#mgQ').value='';$('#mgRec').value='';$('#mgMiss').checked=false;renderMgr();}
+  else if(a==='sortmenu'&&sm)sm.style.display=sm.style.display==='block'?'none':'block';
+  else if(a==='ob')H.order();
+  else if(a==='reset'){mgF.q='';mgF.miss=false;mgF.sort='numA';$('#mgQ').value='';$('#mgMiss').checked=false;renderMgr();}
   return;
  }
  if(Date.now()-mgNoClick<400)return;
@@ -1506,74 +1951,96 @@ function mgClick(e){
 }
 function mgDown(e){
  const grip=e.target.closest('.ob-grip'),box=$('#mgr');
- if(!grip||!box||!box.contains(grip)||grip.dataset.off)return;
- const row=grip.closest('.ob-row'),lists=[$('#gAgenda'),$('#gCons')];
- if(!row||!lists[0]||!lists[1])return;
- e.preventDefault();row.classList.add('dragging');
- const mv=ev=>{
-  const l=lists.find(x=>{const b=x.getBoundingClientRect();return ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top-10&&ev.clientY<=b.bottom+10;});
-  if(!l)return;
-  let before=null;
-  for(const r of l.children){if(r===row)continue;const b=r.getBoundingClientRect();if(ev.clientY<b.top+b.height/2){before=r;break;}}
-  if(before){if(before!==row.nextSibling||row.parentNode!==l)l.insertBefore(row,before);}
-  else if(row.parentNode!==l||row.nextSibling)l.appendChild(row);
+ if(!grip||!box||!box.contains(grip))return;
+ const row=grip.closest('.ob-row');if(!row||!$('#gAgenda')||!$('#gCons'))return;
+ const id=row.dataset.id,from=row.parentNode.id;
+ e.preventDefault();
+ const r0=row.getBoundingClientRect(),ox=e.clientX-r0.left,oy=e.clientY-r0.top;
+ const ghost=row.cloneNode(true);
+ ghost.style.cssText='position:fixed;z-index:300;pointer-events:none;width:'+r0.width+'px;left:'+r0.left+'px;top:'+r0.top+'px;box-shadow:0 12px 30px rgba(52,18,79,.35);border-radius:10px';
+ document.body.appendChild(ghost);row.style.opacity='.35';
+ const hit=ev=>{for(const lid of ['gAgenda','gCons']){const el=$('#'+lid),c=el&&el.closest('.gcol');if(!c)continue;const b=c.getBoundingClientRect();if(ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom)return lid;}return null;};
+ const mark=t=>{['gAgenda','gCons'].forEach(lid=>{const el=$('#'+lid);if(el)el.closest('.gcol').classList.toggle('drop',lid===t&&t!==from);});};
+ const mv=ev=>{ghost.style.left=(ev.clientX-ox)+'px';ghost.style.top=(ev.clientY-oy)+'px';mark(hit(ev));};
+ const up=ev=>{
+  document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+  ghost.remove();row.style.opacity='';mark(null);mgNoClick=Date.now();
+  const t=ev.type==='pointerup'?hit(ev):null;
+  if(t&&t!==from)mgMoveTo(id,t==='gCons');
  };
- const up=()=>{row.classList.remove('dragging');document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);mgNoClick=Date.now();mgApply();};
  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
 }
 function buildManager(){
  document.body.style.background='';
- $('#app').innerHTML=`<div class="lg"><header class="top"><div class="brand">AMA-MSS <b>Document Manager</b></div><div class="itemhd"></div><span class="chip" id="chip"></span>
-  <button class="tbtn" data-m="menu">${ic('list')}<span class="lb">Main menu</span></button>
+ $('#app').innerHTML=`<div class="lg"><header class="top"><button class="brand brandbtn" data-m="menu" title="Main menu">AMA-MSS <b>Document Manager</b></button><div class="itemhd"></div><span class="chip" id="chip"></span>
+  <button class="tbtn" data-m="menu">${ic('home')}<span class="lb">Main menu</span></button>
   <button class="tbtn" data-m="signout">${ic('out')}<span class="lb">Sign out</span></button></header>
   <div class="mgbody"><div class="mgl" id="mgl"></div><div class="mgr" id="mgr">
-   <div class="mgf" id="mgfbar"><input type="text" id="mgQ" placeholder="Search by number or title"><select id="mgRec"><option value="">All recommendations</option>${Object.keys(RECS).map(k=>`<option value="${k}">${RECS[k]}</option>`).join('')}</select>
-    <label><input type="checkbox" id="mgMiss"> Missing documents only</label><button class="btn ghost sm" data-m="clearf">Clear filters</button><button class="btn ghost sm" data-m="sort">Sort both lists by number</button></div>
+   <div class="mgf" id="mgfbar"><input type="text" id="mgQ" placeholder="Search by number or title">
+    <div class="sortw"><button class="btn ghost sm" id="mgSortBtn" data-m="sortmenu">Sort</button><div class="smenu" id="smenu">${SORTS.map(s=>`<button data-sort="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+    <label><input type="checkbox" id="mgMiss"> Incomplete only</label>
+    <button class="btn ghost sm" data-m="ob">Order of Business</button><button class="btn ghost sm" data-m="reset">Reset view</button></div>
    <div id="mgview"></div></div></div></div>`;
  $('#mgQ').oninput=e=>{mgF.q=e.target.value;renderMgr();};
- $('#mgRec').onchange=e=>{mgF.rec=e.target.value;renderMgr();};
  $('#mgMiss').onchange=e=>{mgF.miss=e.target.checked;renderMgr();};
  $('#app').addEventListener('click',mgClick);
  $('#app').addEventListener('pointerdown',mgDown);
 }
-const filtered=()=>!!(mgF.q.trim()||mgF.rec||mgF.miss);
+const filtered=()=>!!(mgF.q.trim()||mgF.miss);
 function passF(x){
  const q=mgF.q.trim().toLowerCase();
  if(q&&!(x.id.toLowerCase().includes(q)||x.title.toLowerCase().includes(q)))return false;
- if(mgF.rec&&x.rec!==mgF.rec)return false;
- if(mgF.miss&&!checks(x).some(c=>!c.ok))return false;
+ if(mgF.miss&&!isInc(x))return false;
  return true;
 }
-function gRow(x,drag){
- const w=checks(x).some(c=>!c.ok);
- return `<div class="ob-row" data-id="${esc(x.id)}"><div class="ob-i mgrow" data-sel="${esc(x.id)}"><span class="ob-grip"${drag?'':' data-off="1" style="opacity:.25;cursor:not-allowed"'} title="${drag?'Drag to reorder or move to the other list':'Clear the filters to drag'}">${ic('grip')}</span><span class="ob-n">${esc(x.id)}</span><span class="ob-t">${esc(x.title)}</span>${w?'<span class="wdot" title="Something is missing"></span>':''}<span class="tag">${esc(RECS[x.rec]||'')}</span></div></div>`;
+function sortView(a){
+ const x=a.slice(),s=mgF.sort;
+ if(s==='numA')return x.sort(itemCmp);
+ if(s==='numD')return x.sort((p,q)=>itemCmp(q,p));
+ if(s==='rec')return x.sort((p,q)=>natCmp(RECS[p.rec]||'~',RECS[q.rec]||'~')||itemCmp(p,q));
+ if(s==='title')return x.sort((p,q)=>natCmp(p.title,q.title)||itemCmp(p,q));
+ if(s==='inc')return x.sort((p,q)=>(isInc(q)-isInc(p))||itemCmp(p,q));
+ return x;
+}
+function mrow(x,drag){
+ return `<div class="ob-row" data-id="${esc(x.id)}"><div class="ob-i mgrow${x.id===mgSel?' sel':''}" data-sel="${esc(x.id)}">${drag?`<span class="ob-grip" title="Drag into the other list to move this item">${ic('grip')}</span>`:''}<span class="ob-n">${esc(x.id)}</span><span class="ob-t">${esc(x.title)}</span><span class="mdc">${isInc(x)?'<span class="wdot" title="Something is missing"></span>':''}</span><span class="mrc">${recTag(x.rec)}</span></div></div>`;
 }
 function globalHTML(ag,cs){
- const f=filtered(),a=ag.filter(passF),c=cs.filter(passF);
- const col=(title,id,all,shown)=>`<div class="gcol"><div class="mgh" style="margin-top:0">${title}<small>${f?shown.length+' of '+all.length:all.length} item(s)</small></div><div class="ghead"><span>Number</span><span>Title</span><span>RefCom</span></div><div class="gl" id="${id}">${shown.map(x=>gRow(x,!f)).join('')}</div></div>`;
- return `<div class="gcols">${col('Order of Business','gAgenda',ag,a)}${col('Consent Calendar','gCons',cs,c)}</div>`
-  +(f?'<div class="hint">Dragging is off while a filter is on. Clear the filters to reorder.</div>':'<div class="hint">Drag the handle on a row to reorder it or to move it between the two lists. Click a row to open it.</div>');
+ const f=filtered();
+ const col=(title,id,all)=>{
+  const shown=sortView(all.filter(passF));
+  return `<div class="gcol"><div class="gtitle">${title}<small>${f?shown.length+' of '+all.length:all.length} item(s)</small></div><div class="ghead"><span class="h-n">Number</span><span class="h-t">Title</span><span class="h-d">Incomplete</span><span class="h-r">Recommendation</span></div><div class="glw"><div class="gl" id="${id}">${shown.map(x=>mrow(x,true)).join('')}</div></div></div>`;
+ };
+ return `<div class="gcols">${col('Extracted Items','gAgenda',ag)}${col('Consent Calendar','gCons',cs)}</div><div class="hint" style="flex:none">Drag the handle on a row into the other list to move it. Click a row to open it. To change the official order of business, use the Order of Business button.</div>`;
 }
 function renderMgr(){
  const l=$('#mgl'),v=$('#mgview');if(!l||!v)return;
+ const sa=$('#gAgenda'),sc=$('#gCons'),ta=sa?sa.scrollTop:0,tc=sc?sc.scrollTop:0;
  const cur=mgCur();if(!cur)mgSel=null;
- const ag=agendaList(),cs=L.resolutions.filter(x=>x.consent),sl=a=>a.slice().sort(itemCmp);
- const lrow=x=>`<div class="ob-row"><div class="ob-i mgrow${x.id===mgSel?' sel':''}" data-sel="${esc(x.id)}"><span class="ob-n">${esc(x.id)}</span><span class="ob-t">${esc(x.title)}</span>${checks(x).some(c=>!c.ok)?'<span class="wdot" title="Something is missing"></span>':''}<span class="tag">${esc(RECS[x.rec]||'')}</span></div></div>`;
- l.innerHTML=`<div class="mgstick"><div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="paste">Paste a list</button></div><div class="row"><button class="btn ghost sm" data-m="home">Overview of all items</button></div></div>
-  <div class="mgh" style="margin-top:6px">Order of Business<small>${ag.length} item(s)</small></div>${sl(ag).map(lrow).join('')}${ag.length?'':'<div class="hint">No items yet.</div>'}
-  <div class="mgh">Consent Calendar<small>${cs.length} item(s)</small></div>${sl(cs).map(lrow).join('')}${cs.length?'':'<div class="hint">Nothing on the consent calendar.</div>'}`;
+ const ag=agendaList(),cs=L.resolutions.filter(x=>x.consent),all=L.resolutions.slice().sort(itemCmp);
+ l.innerHTML=`<div class="mgstick"><div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="import">Upload list</button></div><div class="row"><button class="btn ghost sm" data-m="home">Overview of all items</button></div>
+  <div class="mgh" style="margin:12px 2px 6px">All Items<small>${all.length} item(s)</small></div>
+  <div class="ghead nogrip"><span class="h-n">Number</span><span class="h-t">Title</span><span class="h-d">Incomplete</span><span class="h-r">Recommendation</span></div></div>
+  ${all.map(x=>mrow(x,false)).join('')||'<div class="hint">No items yet.</div>'}`;
+ const sb=$('#mgSortBtn');if(sb)sb.textContent='Sort: '+(SORTS.find(s=>s[0]===mgF.sort)||SORTS[0])[1];
+ document.querySelectorAll('#smenu button').forEach(b=>b.classList.toggle('on',b.dataset.sort===mgF.sort));
  $('#mgfbar').style.display=cur?'none':'flex';
- if(!cur){v.innerHTML=globalHTML(ag,cs);renderChip();return;}
+ if(!cur){
+  v.className='';v.innerHTML=globalHTML(ag,cs);
+  const a2=$('#gAgenda'),c2=$('#gCons');if(a2)a2.scrollTop=ta;if(c2)c2.scrollTop=tc;
+  renderChip();return;
+ }
+ v.className='det';
  const ck=checks(cur),pct=Math.min(100,Math.round(JSON.stringify(cur).length/9500));
  const docs=orderedDocs(cur).map(d=>{
   const w=d.html.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length;
   return `<div class="mdoc"><span class="l">${esc(d.label)}</span><span class="tag">${TL[d.type]||''}</span><small>${w} words \u00b7 ${Math.max(1,Math.round(d.html.length/1024))} KB</small></div>`;
  }).join('')||'<div class="hint" style="margin-top:0">No documents yet.</div>';
  v.innerHTML=`<div class="mgcard"><div class="mgt">${esc(resName(cur))}</div><div class="mgs">${esc(cur.title)}</div>
-  <div class="kv"><b>RefCom recommendation</b><span>${esc(RECS[cur.rec]||cur.rec)}</span><b>Section</b><span>${cur.consent?'Consent Calendar':'Order of Business'}</span><b>Documents</b><span>${cur.docs.length}</span><b>Status</b><span>${esc(statusOf(cur)||'Not yet taken up')}</span></div>
-  <div class="row"><button class="btn ghost sm" data-m="home">Back to overview</button><button class="btn ghost sm" data-m="edit">Edit details</button><button class="btn ghost sm" data-m="move">${cur.consent?'Move to Order of Business':'Move to Consent Calendar'}</button><button class="btn ghost sm" data-m="del" style="color:var(--bad)">Delete item</button></div></div>
+  <div class="kv"><b>Recommendation</b><span>${recTag(cur.rec)}</span><b>Section</b><span>${cur.consent?'Consent Calendar':'Extracted Items'}</span><b>Documents</b><span>${cur.docs.length}</span><b>Status</b><span>${esc(statusOf(cur)||'Not yet taken up')}</span></div>
+  <div class="row"><button class="btn ghost sm" data-m="home">Back to overview</button><button class="btn ghost sm" data-m="edit">Edit details</button><button class="btn ghost sm" data-m="move">${cur.consent?'Move to Extracted Items':'Move to Consent Calendar'}</button><button class="btn ghost sm" data-m="del" style="color:var(--bad)">Delete item</button></div></div>
   <div class="mgcard"><h4>Checklist</h4>${ck.map(c=>`<div class="ck ${c.ok?'ok':'warn'}"><i>${c.ok?'OK':'NEEDED'}</i><span>${esc(c.msg)}</span></div>`).join('')}</div>
-  <div class="mgcard"><h4>Documents</h4>${docs}<div class="hint">Uploading and editing documents here is coming in the next batch. For now, upload from the Logistics screen.</div><div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
+  <div class="mgcard"><h4>Documents</h4>${docs}<div class="hint">Uploading and editing documents here is coming in the next batch. For now, upload from the Control Panel.</div><div class="hint">Storage used by this item: ${pct}% of the safe limit.</div><div class="meter${pct>80?' hi':''}"><i style="width:${pct}%"></i></div></div>`;
  renderChip();
 }
 /* ---------- render ---------- */
