@@ -1614,7 +1614,7 @@ function openVote(){
  bg.innerHTML=`<div class="modal vote"><div class="vhd">Current Motion: ${esc(m.name)}${top.detail?' <span>\u00b7 '+esc(top.detail)+'</span>':''}</div><div class="vbody"></div></div>`;
  const body=$('.vbody',bg);let pend=null;
  const step1=()=>{body.innerHTML=`<div class="vgrid"><div class="an y"><div class="an-tag">${AYE}</div><div class="an-t"><span class="fx">${esc(m.yes)}</span></div></div><div class="an n"><div class="an-tag">${NAY}</div><div class="an-t"><span class="fx">${esc(m.no)}</span></div></div></div>
-  <div class="vout"><button class="btn bad" data-o="fail">Motion Failed</button><button class="btn ok" data-o="pass">Motion Passed</button></div>
+  <div class="vout"><button class="btn ok" data-o="pass">Motion Passed</button><button class="btn bad" data-o="fail">Motion Failed</button></div>
   <div class="vback"><button data-o="back">Back to debate</button></div>`;};
  const step2=()=>{body.innerHTML=`<div class="vconf"><div class="vq">Record this motion as <b class="${pend?'gp':'gf'}">${pend?'PASSED':'FAILED'}</b>?</div><div class="vs2">${esc(m.name)}</div></div>
   <div class="vout"><button class="btn ghost" data-o="no">Go back</button><button class="btn ${pend?'ok':'bad'}" data-o="yes">Confirm ${pend?'Passed':'Failed'}</button></div>`;};
