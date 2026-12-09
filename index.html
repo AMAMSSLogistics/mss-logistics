@@ -620,6 +620,15 @@ table.xl{
 .mmgrp .fsb:hover{background:rgba(255,255,255,.34)}
 .s-gap{height:0}
 .s-card{padding:calc(var(--u,10px)*1.2) calc(var(--u,10px)*2)}
+/* round 6 */
+.s-gap{height:24px}
+.s-card{padding:0 calc(var(--u,10px)*2) 24px}
+#mgsbs{padding-right:6px}
+.c-top{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.7em;row-gap:.1em}
+.c-top .c-name{font-size:1.25em}
+.c-desc{font-size:.9em}
+.c-vote{font-size:.85em}
+select,select.ms,.modal select,.mgf select,.xl select{-webkit-appearance:none;appearance:none;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%235b2a86' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:38px!important}
 </style></head><body>
 <div id="app"><div class="loading">Loading…</div></div><div id="toast"></div>
 <script type="module">
@@ -782,12 +791,12 @@ const M={
  postpone:{name:'Postpone to Time Certain',rank:5,thr:'Majority',desc:'Delay this item until a stated time or event.',yes:'The item is delayed until the stated time.',no:'Discussion continues now.',ph:'to when? e.g. 2:00 PM'},
  limit:{name:'Limit / Extend Debate',rank:6,thr:'2/3',desc:'Change the limits on testimony.',yes:'The new debate limits take effect.',no:'The current limits stay.',ph:'time per testimony, e.g. 60 or 1:30'},
  close:{name:'Close Debate & Vote Immediately',rank:7,thr:'2/3',desc:'End debate and vote now on the pending motion(s).',yes:'Debate ends and the vote is taken immediately.',no:'Debate continues.',ph:'optional: on all pending motions'},
- file:{name:'File',rank:1,thr:'Majority',desc:'Accept the report for the record. No further action is taken.',yes:'The report is filed.',no:'The report is not filed.',ph:'optional note'},  reconsider:{name:'Reconsider',rank:0,thr:'Majority',desc:'Bring back an item that was already decided so the Assembly can vote on it again.',yes:'The earlier final vote is undone and the item returns to the Assembly.',no:'The earlier decision stands.',ph:'optional note'},
+ file:{name:'File',rank:1,thr:'Majority',desc:'Accept the report for the record. No further action is taken.',yes:'The report is filed.',no:'The report is not filed.',ph:'optional note'},  appeal:{name:'Appeal',rank:5.5,thr:'Majority',desc:'Challenge a ruling of the Speaker. The vote is on whether to sustain (uphold) the original ruling. A tie sustains it.',yes:'The ruling of the Speaker is sustained and stands.',no:'The ruling of the Speaker is overturned, as requested by the member who made the appeal.',ph:'the ruling being appealed'},  reconsider:{name:'Reconsider',rank:0,thr:'Majority',desc:'Bring back an item that was already decided so the Assembly can vote on it again.',yes:'The earlier final vote is undone and the item returns to the Assembly.',no:'The earlier decision stands.',ph:'optional note'},
  suspend:{name:'Suspend the Rules',rank:8,thr:'2/3',desc:'Temporarily set aside a procedural rule for one stated purpose.',yes:'The rule is suspended for the stated purpose only.',no:'The rules stay in effect.',ph:'purpose, e.g. allow a guest to testify'},
  para:{name:'Consider by Paragraph',rank:8,thr:'Majority',desc:'Debate and vote on the item one resolved clause at a time, then vote on the whole.',yes:'Each clause is considered in turn, then the whole item returns for a final vote.',no:'The item is considered as a whole.',ph:'optional note'},
  other:{name:'Other Motion',rank:8,thr:'Majority',desc:'',yes:'',no:'',ph:'optional note'}
 };
-const INC=['reconsider','suspend','para','other','limit'];
+const INC=['reconsider','suspend','para','other','limit','appeal'];
 function mo(e){
  const b=M[e.type];
  if(e.type==='other')return Object.assign({},b,{name:e.name||b.name,thr:e.thr||b.thr,desc:e.desc||'',yes:e.yes||'',no:e.no||''});
@@ -1274,7 +1283,7 @@ function cardHTML(){
  const top=topM();
  if(!top)return `<div class="c-info"><div class="c-lab">${S.status?'ITEM STATUS':'CURRENT MOTION'}</div><div class="c-name">${esc(S.status||'None')}</div></div>`;
  const m=mo(top),pend=S.stack.slice(0,-1).reverse(),v=!!S.voting;
- let h=`<div class="c-info"><div class="c-lab${v?' live':''}">${v?'<span class="dot"></span>NOW VOTING':'CURRENT MOTION'}</div><div class="c-name">${esc(m.name)}</div>${top.detail?`<div class="c-det">${esc(top.detail)}</div>`:''}
+ let h=`<div class="c-info"><div class="c-top"><div class="c-lab${v?' live':''}">${v?'<span class="dot"></span>NOW VOTING':'CURRENT MOTION'}</div><div class="c-name">${esc(m.name)}</div></div>${top.detail?`<div class="c-det">${esc(top.detail)}</div>`:''}
  <div class="c-desc">${esc(m.desc)}</div><div class="c-vote">Vote needed to pass: <b>${esc(m.thr)}</b></div></div>
  <div class="an y"><div class="an-tag">${AYE}</div><div class="an-t"><span class="fx">${esc(m.yes)}</span></div></div>
  <div class="an n"><div class="an-tag">${NAY}</div><div class="an-t"><span class="fx">${esc(m.no)}</span></div></div>`;
@@ -1344,11 +1353,17 @@ function autoFor(res){
  if(!docs.length)m=32;else docs.forEach(d=>{de.innerHTML=d.html;m=Math.min(m,fitText(de,32));});
  autoC={sig:sig,px:Math.max(22,m)};return autoC.px;
 }
+function bubbleName(r){
+ if(r.kind==='report')return 'Report '+r.id;
+ const m=/^(LR|ER)[-\s.]*(.+)$/i.exec(r.id);
+ if(m)return (m[1].toUpperCase()==='LR'?'Late Resolution ':'Emergency Resolution ')+m[2];
+ return 'Resolution '+r.id;
+}
 function updateStage(st,isPrev){
  const res=curRes(),dc=curDoc(),de=$('.s-doc',st);
  const ref=autoFor(res);
  st.classList.toggle('full',!!S.full);st.classList.toggle('nocard',!S.card);st.classList.toggle('notimer',S.timerOn===false);
- $('.s-num',st).textContent=res?resName(res):'';$('.s-title',st).textContent=res?res.title:'';
+ $('.s-num',st).textContent=res?bubbleName(res):'';$('.s-title',st).textContent=res?res.title:'';
  const card=$('.s-card',st),ch=cardHTML();
  card.style.height=((S.cardF||DEFH)*100)+'%';
  if(card._h!==ch){card.innerHTML=ch;card._h=ch;card._fit=null;}
@@ -1380,7 +1395,7 @@ function buildPublic(){
  pubStage=makeStage();a.appendChild(pubStage);
  const w=document.createElement('div');w.id='wait';w.textContent='Waiting for the meeting to begin…';a.appendChild(w);
  const g=document.createElement('div');g.className='fsgrp';
- g.innerHTML='<button class="fsb" id="so"><span>Sign out</span></button><button class="fsb" id="fs">'+ic('full')+'<span>Fullscreen</span></button>';
+ g.innerHTML='<button class="fsb" id="fs">'+ic('full')+'<span>Fullscreen</span></button>';
  a.appendChild(g);fsGrp=g;
  let ft=0,over=false;
  const showG=()=>{g.classList.add('show');clearTimeout(ft);if(!over)ft=setTimeout(()=>g.classList.remove('show'),1500);};
@@ -1389,7 +1404,6 @@ function buildPublic(){
  {const dw=$('.s-docwrap',pubStage);dw.addEventListener('pointermove',showG);dw.addEventListener('pointerdown',showG);}
  showG();
  $('#fs',g).onclick=()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
- $('#so',g).onclick=doSignOut;
  const mg=document.createElement('div');mg.className='fsgrp mmgrp show';
  mg.innerHTML='<button class="fsb" id="mm">'+ic('home')+'<span>Main menu</span></button>';
  a.appendChild(mg);
@@ -1446,7 +1460,7 @@ function buildLogistics(){
   <button class="tbtn" id="bRedo" data-act="redo" title="Redo">${ic('redo')}<span class="lb">Redo</span></button>
   <button class="tbtn" data-act="log" title="Meeting log">${ic('doc')}<span class="lb">Log</span></button>
   <button class="tbtn" data-act="menu" title="Main menu">${ic('home')}<span class="lb">Main menu</span></button>
-  <button class="tbtn" data-act="signout" title="Sign out">${ic('out')}<span class="lb">Sign out</span></button></header>
+  </header>
  <div class="body"><aside class="side" id="side" style="width:${UI.sw||390}px">
   ${sec('now','Now Displaying','<div id="nowlabel"></div>')}
   ${sec('docs','Documents',`<div id="doclist"></div>
@@ -2363,7 +2377,7 @@ function buildManager(){
  document.body.style.background='';
  $('#app').innerHTML=`<div class="lg"><header class="top mgp"><button class="brand brandbtn" data-m="menu" title="Main menu">AMA-MSS <b>Assembly</b></button><button class="mgtitle" data-m="home" title="Back to overview">Document Manager</button><div class="itemhd"></div><span class="chip" id="chip"></span>
   <button class="tbtn" data-m="menu">${ic('home')}<span class="lb">Main menu</span></button>
-  <button class="tbtn" data-m="signout">${ic('out')}<span class="lb">Sign out</span></button></header>
+  </header>
   <div class="mgbody"><div class="mgl" id="mgl" style="width:${UI.mw||460}px">
     <div class="mgfix" id="mgfix">
      <div class="row" style="margin-top:0"><button class="btn" data-m="add">+ Add item</button><button class="btn ghost" data-m="import">Upload list</button></div>
